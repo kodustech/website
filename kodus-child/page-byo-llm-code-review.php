@@ -1291,7 +1291,7 @@ $byo_faq = [
   ['How do I see what my reviews cost?',
    'The Token Usage page shows tokens and cost for each review, with a breakdown by model and by task. You can set a monthly spend limit that sends alerts at 50, 75, 90 and 100 percent. Your provider\'s own dashboard shows the same spend.'],
   ['Can I use my own key on the free plan?',
-   'Yes, and on the free Community plan it is required: reviews run on your own key. The 14-day trial includes a default model paid by Kodus, so you can test before adding a key. Teams and Enterprise also support your own key.'],
+   'Yes, and on the free Community plan it is required: reviews run on your own key. The 7-day trial includes a default model paid by Kodus, so you can test before adding a key. Teams and Enterprise also support your own key.'],
   ['Does Kodus limit how many PRs it reviews?',
    'No. Kodus sets no limit on the number of pull requests or reviews. The limits you run into are your provider\'s. Pull requests with more than 200 changed files are skipped.'],
   ['How is my API key stored?',
