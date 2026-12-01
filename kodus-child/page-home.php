@@ -153,7 +153,7 @@
             <a href="https://app.kodus.io/sign-up" class="btn btn--primary hero__cta-btn" id="homeHeroStartFreeTrialBtn">Start free</a>
             <a href="https://docs.kodus.io/how_to_deploy/en/deploy_kodus/generic_vm" class="btn btn--outline-light hero__cta-btn" id="homeHeroSelfHostBtn">Self-host setup</a>
           </div>
-          <p class="hero__disclaimer">14-day free trial &bull; up to 35 PR reviews included &bull; no credit card required</p>
+          <p class="hero__disclaimer">7-day free trial &bull; up to 35 PR reviews included &bull; no credit card required</p>
           <div class="hero__providers">
             <span class="hero__providers-label">Works with</span>
             <div class="hero__git-providers">
