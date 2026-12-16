@@ -66,6 +66,7 @@ function kodus_get_english_product_templates() {
         'page-data.php',
         'page-manifesto.php',
         'page-creators.php',
+        'page-for-oss.php',
     ];
 }
 
@@ -130,6 +131,7 @@ function kodus_get_product_meta_titles() {
         'page-data.php' => 'State of AI Code Review 2026 | Kodus Research',
         'page-manifesto.php' => 'Kodus Investor Memo | AI Code Acceptance Layer',
         'page-creators.php' => 'Creator Program | Get paid to post about Kodus',
+        'page-for-oss.php' => 'AI code review for open source maintainers | Kodus',
     ];
 }
 
@@ -172,6 +174,7 @@ function kodus_get_product_meta_descriptions() {
         'page-data.php' => '180,739 AI code-review suggestions across 530 organizations: what happens after an AI leaves a review comment. 33.2% become code. Kodus production data, Sep 2025 to Jun 2026.',
         'page-manifesto.php' => 'An open memo on why Kodus is building the merge layer for AI-generated code: open source AI code review without vendor lock-in.',
         'page-creators.php' => 'Join the Kodus Creator Program and earn money by sharing Kodus with your audience. Get paid for impressions, referrals, and bonuses.',
+        'page-for-oss.php' => 'See real bugs Kody found in open source pull requests, with links to the review comments and contributor corrections.',
     ];
 }
 
@@ -359,6 +362,7 @@ function kodus_get_retro_templates() {
         'page-data.php',
         'page-manifesto.php',
         'page-creators.php',
+        'page-for-oss.php',
     ];
 }
 
@@ -538,6 +542,15 @@ function kodus_enqueue_retro_assets() {
         );
     }
 
+    if (kodus_get_current_page_template() === 'page-for-oss.php') {
+        wp_enqueue_style(
+            'kodus-oss',
+            get_stylesheet_directory_uri() . '/assets/css/kodus-oss.css',
+            ['kodus-retro'],
+            filemtime(get_stylesheet_directory() . '/assets/css/kodus-oss.css')
+        );
+    }
+
     if (kodus_get_current_page_template() === 'page-creators.php') {
         wp_enqueue_style(
             'kodus-creators',
@@ -565,14 +578,16 @@ function kodus_enqueue_retro_assets() {
         true
     );
 
-    // Terminal dev mode (pure JS overlay, no SEO impact)
-    wp_enqueue_script(
-        'kodus-terminal',
-        get_stylesheet_directory_uri() . '/assets/js/kodus-terminal.js',
-        [],
-        filemtime(get_stylesheet_directory() . '/assets/js/kodus-terminal.js'),
-        true
-    );
+    // Keep the evidence cards unobstructed on the open source page.
+    if (kodus_get_current_page_template() !== 'page-for-oss.php') {
+        wp_enqueue_script(
+            'kodus-terminal',
+            get_stylesheet_directory_uri() . '/assets/js/kodus-terminal.js',
+            [],
+            filemtime(get_stylesheet_directory() . '/assets/js/kodus-terminal.js'),
+            true
+        );
+    }
 
     // Google Fonts
     wp_enqueue_style(
@@ -696,6 +711,7 @@ function kodus_register_page_templates($templates) {
     $templates['page-data.php']                       = 'Kodus Data Report';
     $templates['page-manifesto.php']                  = 'Kodus Manifesto';
     $templates['page-creators.php']                   = 'Kodus Creator Program';
+    $templates['page-for-oss.php']                    = 'Kodus for Open Source';
     return $templates;
 }
 

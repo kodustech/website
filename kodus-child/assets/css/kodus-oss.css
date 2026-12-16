@@ -1,0 +1,221 @@
+.oss-hero {
+  padding: 121px 0 40px;
+  text-align: left;
+}
+.oss-hero .hero__title {
+  max-width: 880px;
+  margin: 0 0 20px;
+  font-size: clamp(2rem, 4.5vw, 3.1rem);
+  line-height: 1.3;
+}
+.oss-hero__last {
+  display: block;
+  white-space: nowrap;
+}
+.oss-hero .hero__subtitle {
+  max-width: 680px;
+  margin: 0 0 30px;
+}
+.oss-gallery {
+  padding: 0 0 112px;
+}
+.oss-suggestion {
+  border-top: 1px solid var(--color-card-lv3);
+}
+.oss-suggestion:last-child {
+  border-bottom: 1px solid var(--color-card-lv3);
+}
+.oss-suggestion[open] {
+  background: var(--color-card-lv1);
+  border: 1px solid var(--color-card-lv3);
+  border-radius: var(--border-radius);
+  margin: 0 0 12px;
+}
+.oss-suggestion summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  cursor: pointer;
+  list-style: none;
+  padding: 24px 28px;
+}
+.oss-suggestion summary::-webkit-details-marker {
+  display: none;
+}
+.oss-suggestion summary::after {
+  content: '+';
+  order: 3;
+  flex: none;
+  color: var(--color-primary);
+  font: 400 1.5rem/1 var(--font-mono);
+}
+.oss-suggestion[open] summary::after {
+  content: '−';
+}
+.oss-page a:focus-visible,
+.oss-suggestion summary:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+.oss-suggestion--thread .oss-thread__summary {
+  display: block;
+  position: relative;
+}
+.oss-suggestion--thread[open] .oss-thread__summary {
+  padding-bottom: 0;
+}
+.oss-suggestion--thread[open] .oss-thread__summary::after {
+  display: none;
+}
+.oss-suggestion--thread:not([open]) .oss-thread__summary {
+  padding-right: 60px;
+}
+.oss-suggestion--thread:not([open]) .oss-thread__summary::after {
+  position: absolute;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.oss-thread__source {
+  display: block;
+  margin-bottom: 20px;
+  color: var(--color-text-dim);
+  font: 400 0.74rem/1.4 var(--font-mono);
+}
+.oss-thread__lead,
+.oss-thread__reply {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.oss-thread__lead img,
+.oss-thread__reply img {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  position: relative;
+  z-index: 1;
+}
+.oss-thread__lead strong,
+.oss-thread__reply strong {
+  display: block;
+  margin: 0 0 8px;
+  color: var(--color-text);
+  font: 600 0.88rem/1.4 var(--font-sans);
+}
+.oss-thread__title {
+  display: block;
+  color: var(--color-text);
+  font: 600 1.3rem/1.3 var(--font-sans);
+}
+.oss-thread__body {
+  margin: 0 28px 0 90px;
+  padding: 12px 0 24px;
+}
+.oss-thread__review {
+  position: relative;
+  padding-bottom: 32px;
+}
+.oss-thread__review::before {
+  content: '';
+  position: absolute;
+  left: -40px;
+  top: -12px;
+  bottom: -22px;
+  width: 1px;
+  background: var(--color-card-lv3);
+}
+.oss-thread__review p,
+.oss-thread__reply p {
+  max-width: 72ch;
+  margin: 0 0 12px;
+  color: var(--color-text);
+  font: 400 1rem/1.55 var(--font-sans);
+}
+.oss-thread__review a,
+.oss-thread__reply a {
+  color: var(--color-primary);
+  font: 600 0.76rem/1.5 var(--font-mono);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.oss-thread__reply {
+  margin-left: -62px;
+}
+.oss-thread__note {
+  display: block;
+  margin-top: 20px;
+  color: var(--color-text-dim);
+  font: 400 0.69rem/1.4 var(--font-mono);
+}
+.oss-thread__loss,
+.oss-thread__kept {
+  padding: 0 3px;
+  border-radius: 2px;
+}
+.oss-thread__loss {
+  color: #ffc3c8;
+  background: rgba(190, 64, 78, 0.22);
+}
+.oss-thread__kept {
+  color: #b9eed0;
+  background: rgba(54, 142, 91, 0.24);
+}
+@media (max-width: 760px) {
+  .oss-hero {
+    padding: 96px 0 40px;
+  }
+  .oss-hero .hero__title {
+    padding-left: 0;
+    padding-right: 0;
+    font-size: clamp(1.1rem, 5.7vw, 1.75rem);
+  }
+  .oss-hero .hero__subtitle {
+    margin-bottom: 26px;
+  }
+  .oss-suggestion summary {
+    padding: 20px;
+  }
+  .oss-gallery {
+    padding-bottom: 80px;
+  }
+  .oss-suggestion--thread .oss-thread__summary {
+    display: block;
+  }
+  .oss-suggestion--thread:not([open]) .oss-thread__summary {
+    padding-right: 48px;
+  }
+  .oss-suggestion--thread:not([open]) .oss-thread__summary::after {
+    right: 20px;
+  }
+  .oss-thread__source {
+    margin-bottom: 16px;
+  }
+  .oss-thread__lead,
+  .oss-thread__reply {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .oss-thread__lead img,
+  .oss-thread__reply img {
+    width: 40px;
+    height: 40px;
+  }
+  .oss-thread__title {
+    font-size: 1.12rem;
+  }
+  .oss-thread__body {
+    margin: 0 20px 0 72px;
+    padding-top: 12px;
+  }
+  .oss-thread__review::before {
+    left: -32px;
+  }
+  .oss-thread__reply {
+    margin-left: -52px;
+  }
+}
