@@ -1,5 +1,5 @@
 .oss-hero {
-  padding: 72px 0 40px;
+  padding: 121px 0 40px;
 }
 .oss-hero .hero__title {
   max-width: 800px;
@@ -85,7 +85,7 @@
 }
 @media (max-width: 760px) {
   .oss-hero {
-    padding: 56px 0 40px;
+    padding: 96px 0 40px;
   }
   .oss-hero .hero__title {
     font-size: clamp(1.6rem, 7vw, 2.3rem);
