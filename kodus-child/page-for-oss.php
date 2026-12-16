@@ -3,40 +3,76 @@
  * Template Name: Kodus for Open Source
  * Template Post Type: page
  */
-$oss_projects = [
+$oss_suggestions = [
     [
-        'repo' => 'Silo-Server/silo-server',
-        'avatar' => 'oss-avatar-silo-server.webp',
-        'bugs' => [
-            ['pr' => 5886, 'title' => 'An empty schema could delete a saved token', 'review' => '4813263277', 'correction' => '4813298531'],
-            ['pr' => 5867, 'title' => 'A video could link to the wrong episode', 'review' => '4812764938', 'correction' => '4812776478'],
-        ],
+        'repo' => 'waterworkshq/orcy', 'pr' => 575,
+        'title' => 'Unsaved edits lost on refresh',
+        'recommendation' => 'Compare incoming settings by value for each Habitat ID before replacing the draft.',
+        'fix' => 'Structural comparison preserved a draft interval of 12 instead of resetting it to 5. A regression test covers the case.',
+        'review' => '4793084166', 'correction' => '4793101169',
     ],
     [
-        'repo' => 'usherlabs/exchange-broker',
-        'avatar' => 'oss-avatar-usherlabs.webp',
-        'bugs' => [
-            ['pr' => 152, 'title' => 'A tampered export could pass the integrity check', 'review' => '3840398395', 'correction' => '3934924365'],
-            ['pr' => 158, 'title' => 'An unbounded query could consume excessive memory', 'review' => '3892150038', 'correction' => '3892169259'],
-        ],
+        'repo' => 'usherlabs/exchange-broker', 'pr' => 152,
+        'title' => 'Tampered export passed integrity check',
+        'recommendation' => 'Rehash an existing export and compare it with its receipt before allowing replay.',
+        'fix' => 'Existing exports are rehashed; mismatched bytes now fail closed. A regression test covers tampering.',
+        'review' => '3840398395', 'correction' => '3934924365',
     ],
     [
-        'repo' => 'waterworkshq/orcy',
-        'avatar' => 'oss-avatar-waterworkshq.webp',
-        'bugs' => [
-            ['pr' => 587, 'title' => 'A passing build could leave the API unable to start', 'review' => '4794034219', 'correction' => '4794072836'],
-            ['pr' => 575, 'title' => 'A refresh could discard unsaved settings', 'review' => '4793084166', 'correction' => '4793101169'],
-            ['pr' => 573, 'title' => 'A malformed session could crash CLI startup', 'review' => '4792827162', 'correction' => '4792860551'],
-            ['pr' => 583, 'title' => 'A closed modal could still capture Escape', 'review' => '4793646459', 'correction' => '4793660089'],
-        ],
+        'repo' => 'Silo-Server/silo-server', 'pr' => 5886,
+        'title' => 'Schema upgrade could delete token',
+        'recommendation' => 'Track whether the original schema exists, including an empty schema, before accepting an admin write.',
+        'fix' => 'Admin writes compare empty schemas and reject a conflicting upgrade with 409. A regression test covers token preservation.',
+        'review' => '4813263277', 'correction' => '4813298531',
     ],
     [
-        'repo' => 'threadalus/Auger-Tizen',
-        'avatar' => 'oss-avatar-threadalus.webp',
-        'bugs' => [
-            ['pr' => 1093, 'title' => 'A smoke test could miss broken issue creation', 'review' => '4808281774', 'correction' => '4808433055'],
-            ['pr' => 1092, 'title' => 'An HDR10 regression could pass the tests', 'review' => '4808295166', 'correction' => '4808408094'],
-        ],
+        'repo' => 'waterworkshq/orcy', 'pr' => 587,
+        'title' => 'Passing build, missing API module',
+        'recommendation' => 'Check transitive outputs before reusing an API build.',
+        'fix' => 'Readiness now checks emitted JavaScript and declarations for production TypeScript sources, triggering a rebuild when a module is missing.',
+        'review' => '4794034219', 'correction' => '4794072836',
+    ],
+    [
+        'repo' => 'usherlabs/exchange-broker', 'pr' => 158,
+        'title' => 'Query could exhaust memory',
+        'recommendation' => 'Limit the archive query to 1,001 rows before materializing results.',
+        'fix' => 'The query now uses MAX_STRATEGY_ROWS + 1, bounding memory while still detecting excess rows.',
+        'review' => '3892150038', 'correction' => '3892169259',
+    ],
+    [
+        'repo' => 'threadalus/Auger-Tizen', 'pr' => 1093,
+        'title' => 'Smoke test missed issue creation',
+        'recommendation' => 'Send a valid synthetic report, confirm GitHub issue creation, then close the test issue.',
+        'fix' => 'The smoke test now includes a valid report and verifies that it creates a GitHub issue.',
+        'review' => '4808281774', 'correction' => '4808433055',
+    ],
+    [
+        'repo' => 'Silo-Server/silo-server', 'pr' => 5867,
+        'title' => 'Video linked to wrong episode',
+        'recommendation' => 'Keep listed same-day episodes available when provider preference would discard them.',
+        'fix' => 'The provider filter now retains listed rows when the preferred rows are all unlisted. A regression test covers both providers.',
+        'review' => '4812764938', 'correction' => '4812776478',
+    ],
+    [
+        'repo' => 'waterworkshq/orcy', 'pr' => 573,
+        'title' => 'Malformed session crashed CLI',
+        'recommendation' => 'Treat a non-array sessions payload as an empty list before startup reconciliation.',
+        'fix' => 'Both recovery paths now use an empty list and retain a valid quota. A CLI regression test covers startup.',
+        'review' => '4792827162', 'correction' => '4792860551',
+    ],
+    [
+        'repo' => 'threadalus/Auger-Tizen', 'pr' => 1092,
+        'title' => 'HDR10 regression passed tests',
+        'recommendation' => 'Require HDR details and hdr10: true in both HDR-enabled test cases.',
+        'fix' => 'Both 1080p and 2160p cases now assert HDR details and HDR10 before checking unsupported formats.',
+        'review' => '4808295166', 'correction' => '4808408094',
+    ],
+    [
+        'repo' => 'waterworkshq/orcy', 'pr' => 583,
+        'title' => 'Closed modal captured Escape',
+        'recommendation' => 'Remove the overlay keyboard listener and stack entry synchronously when it closes.',
+        'fix' => 'The keyboard listener, stack registration, and focus cleanup now run in React.useLayoutEffect.',
+        'review' => '4793646459', 'correction' => '4793660089',
     ],
 ];
 get_header('kodus');
@@ -45,36 +81,32 @@ get_header('kodus');
   <section class="oss-hero">
     <div class="container">
       <h1 class="hero__title">AI code review for <span class="highlight">open source</span></h1>
-      <p class="hero__subtitle">Real bugs Kody found in public pull requests, with the fixes beside them.</p>
       <a class="btn btn--primary" href="https://app.kodus.io/sign-up">Add Kody to your repo</a>
     </div>
   </section>
 
-  <section class="oss-projects-section" aria-label="Public open source reviews">
-    <div class="container oss-projects">
-      <?php foreach ($oss_projects as $project) : ?>
-        <?php $repo_url = 'https://github.com/' . $project['repo']; ?>
-        <article class="oss-project">
-          <h2 class="oss-project__head">
-            <a href="<?php echo esc_url($repo_url); ?>" target="_blank" rel="noopener noreferrer">
-              <img src="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/img/' . $project['avatar']); ?>" alt="" width="48" height="48">
-              <span><?php echo esc_html($project['repo']); ?></span>
-            </a>
-          </h2>
-          <ul class="oss-project__bugs">
-            <?php foreach ($project['bugs'] as $bug) : ?>
-              <?php $pr_url = $repo_url . '/pull/' . $bug['pr']; ?>
-              <li class="oss-bug">
-                <p class="oss-bug__pr">PR #<?php echo esc_html((string) $bug['pr']); ?></p>
-                <h3><?php echo esc_html($bug['title']); ?></h3>
-                <div class="oss-bug__links">
-                  <a href="<?php echo esc_url($pr_url . '#discussion_r' . $bug['review']); ?>" target="_blank" rel="noopener noreferrer" aria-label="Kody review on <?php echo esc_attr($project['repo'] . ' PR ' . $bug['pr']); ?>">Kody's review</a>
-                  <a href="<?php echo esc_url($pr_url . '#discussion_r' . $bug['correction']); ?>" target="_blank" rel="noopener noreferrer" aria-label="Correction on <?php echo esc_attr($project['repo'] . ' PR ' . $bug['pr']); ?>">Correction</a>
-                </div>
-              </li>
-            <?php endforeach; ?>
-          </ul>
-        </article>
+  <section class="oss-gallery" aria-label="Kody suggestions in public pull requests">
+    <div class="container">
+      <?php foreach ($oss_suggestions as $index => $suggestion) : ?>
+        <?php $pr_url = 'https://github.com/' . $suggestion['repo'] . '/pull/' . $suggestion['pr']; ?>
+        <details class="oss-suggestion"<?php echo $index === 0 ? ' open' : ''; ?>>
+          <summary>
+            <span class="oss-suggestion__title"><?php echo esc_html($suggestion['title']); ?></span>
+            <span class="oss-suggestion__source"><?php echo esc_html($suggestion['repo'] . ' · PR #' . $suggestion['pr']); ?></span>
+          </summary>
+          <div class="oss-suggestion__body">
+            <div class="oss-suggestion__point">
+              <h2>Kody recommended</h2>
+              <p><?php echo esc_html($suggestion['recommendation']); ?></p>
+              <a href="<?php echo esc_url($pr_url . '#discussion_r' . $suggestion['review']); ?>" target="_blank" rel="noopener noreferrer">Read Kody's review</a>
+            </div>
+            <div class="oss-suggestion__point">
+              <h2>Contributor correction</h2>
+              <p><?php echo esc_html($suggestion['fix']); ?></p>
+              <a href="<?php echo esc_url($pr_url . '#discussion_r' . $suggestion['correction']); ?>" target="_blank" rel="noopener noreferrer">Read the correction</a>
+            </div>
+          </div>
+        </details>
       <?php endforeach; ?>
     </div>
   </section>
