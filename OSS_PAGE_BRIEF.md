@@ -7,5 +7,5 @@
 - **CTA:** `Add Kody to your repo` links to the existing Kodus signup.
 - **SEO title:** AI code review for open source maintainers | Kodus
 - **Meta description:** See real bugs Kody found in open source pull requests, with links to the review comments and contributor corrections.
-- **Design:** Shared header and footer, Kodus pixel headline and keycap button, theme grid and colors, and a compact gallery of accessible expandable suggestions. The first is open by default. Greptile Examples informed the direct issue titles and links; Pullfrog for OSS informed the sparse opening. No new offer, sponsorship, or model credits are claimed.
+- **Design:** Shared header and footer, Kodus pixel headline and keycap button, theme grid and colors, and ten expandable review-to-correction conversations with the first open by default. Public GitHub avatars identify the review bots and contributors. Greptile Examples informed the direct issue titles and links; Pullfrog for OSS informed the sparse opening. No new offer, sponsorship, or model credits are claimed.
 - **Content decision:** Whether to provide an OSS-specific benefit or application path remains Gabriel's decision; the current CTA uses the existing signup.
