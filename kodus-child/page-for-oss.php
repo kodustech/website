@@ -122,7 +122,8 @@ get_header('kodus');
 <main class="oss-page">
   <section class="oss-hero">
     <div class="container">
-      <h1 class="hero__title">AI code review for <span class="highlight">open source</span></h1>
+      <h1 class="hero__title"><span class="highlight">Bugs</span> Kody caught <span class="oss-hero__last">in the wild</span></h1>
+      <p class="hero__subtitle">Explore real bugs Kody found in open source pull requests and how developers fixed them.</p>
       <a class="btn btn--primary" href="https://app.kodus.io/sign-up">Add Kody to your repo</a>
     </div>
   </section>

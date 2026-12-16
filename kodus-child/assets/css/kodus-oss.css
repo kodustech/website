@@ -1,11 +1,20 @@
 .oss-hero {
   padding: 121px 0 40px;
+  text-align: left;
 }
 .oss-hero .hero__title {
-  max-width: 800px;
-  margin: 0 0 28px;
+  max-width: 880px;
+  margin: 0 0 20px;
   font-size: clamp(2rem, 4.5vw, 3.1rem);
   line-height: 1.3;
+}
+.oss-hero__last {
+  display: block;
+  white-space: nowrap;
+}
+.oss-hero .hero__subtitle {
+  max-width: 680px;
+  margin: 0 0 30px;
 }
 .oss-gallery {
   padding: 0 0 112px;
@@ -161,7 +170,12 @@
     padding: 96px 0 40px;
   }
   .oss-hero .hero__title {
-    font-size: clamp(1.6rem, 7vw, 2.3rem);
+    padding-left: 0;
+    padding-right: 0;
+    font-size: clamp(1.1rem, 5.7vw, 1.75rem);
+  }
+  .oss-hero .hero__subtitle {
+    margin-bottom: 26px;
   }
   .oss-suggestion summary {
     padding: 20px;
