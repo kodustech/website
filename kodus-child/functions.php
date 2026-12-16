@@ -174,7 +174,7 @@ function kodus_get_product_meta_descriptions() {
         'page-data.php' => '180,739 AI code-review suggestions across 530 organizations: what happens after an AI leaves a review comment. 33.2% become code. Kodus production data, Sep 2025 to Jun 2026.',
         'page-manifesto.php' => 'An open memo on why Kodus is building the merge layer for AI-generated code: open source AI code review without vendor lock-in.',
         'page-creators.php' => 'Join the Kodus Creator Program and earn money by sharing Kodus with your audience. Get paid for impressions, referrals, and bonuses.',
-        'page-for-oss.php' => 'Read public pull request threads where Kody found bugs and maintainers posted fixes. Add Kodus to your repository or inspect the open source code.',
+        'page-for-oss.php' => 'AI code review for open source maintainers. See four public pull requests where Kody flagged bugs and contributors posted corrections.',
     ];
 }
 
