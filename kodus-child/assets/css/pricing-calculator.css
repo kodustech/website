@@ -57,27 +57,10 @@
   display: grid;
   grid-template-columns: 208px 1fr 98px 185px;
   gap: 24px;
-  --ink: var(--gold);
 }
 #estimate .kc-row label {
   font-weight: 600;
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-#estimate .kc-row label:before {
-  background: var(--ink);
-  content: '';
-  width: 10px;
-  height: 10px;
-  display: block;
-  box-shadow: 3px 3px 0 #0005;
-}
-#estimate .kc-row:nth-of-type(4) {
-  --ink: var(--lilac);
-}
-#estimate .kc-row:nth-of-type(5) {
-  --ink: #85dbb7;
+  align-self: center;
 }
 #estimate input {
   font: 600 15px var(--font-mono);
@@ -100,7 +83,7 @@
   appearance: none;
 }
 #estimate :is(input, button, summary):focus-visible {
-  outline: 2px solid var(--ink, var(--gold));
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
 #estimate input[type='range'] {
@@ -114,12 +97,12 @@
   border: none;
 }
 #estimate input::-webkit-slider-runnable-track {
-  background: linear-gradient(to right, var(--ink) var(--fill), var(--line) var(--fill));
+  background: linear-gradient(to right, var(--gold) var(--fill), var(--line) var(--fill));
   height: 12px;
   border-radius: 6px;
 }
 #estimate input::-moz-range-track {
-  background: linear-gradient(to right, var(--ink) var(--fill), var(--line) var(--fill));
+  background: linear-gradient(to right, var(--gold) var(--fill), var(--line) var(--fill));
   height: 12px;
   border-radius: 6px;
 }
@@ -128,7 +111,7 @@
   width: 19px;
   height: 19px;
   margin-top: -3.5px;
-  background: var(--ink);
+  background: var(--gold);
   border: 3px solid white;
   border-radius: 4px;
   box-shadow: 0 2px 4px #0006;
@@ -136,7 +119,7 @@
 #estimate input::-moz-range-thumb {
   width: 14px;
   height: 14px;
-  background: var(--ink);
+  background: var(--gold);
   border: 3px solid white;
   border-radius: 4px;
 }
@@ -243,7 +226,6 @@
     grid-column: 2;
   }
   #estimate .kc-row label {
-    gap: 8px;
     font-size: 14px;
   }
   #estimate .kc-summary {
@@ -357,7 +339,7 @@
   font: 600 14px/1.55 var(--font-mono);
 }
 #estimate #kc-result {
-  color: var(--ink);
+  color: #fff;
   font-weight: 700;
 }
 #estimate .kc-math p {
