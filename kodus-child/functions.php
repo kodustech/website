@@ -494,6 +494,15 @@ function kodus_enqueue_retro_assets() {
         filemtime(get_stylesheet_directory() . '/assets/css/kodus-retro.css')
     );
 
+    if (kodus_get_current_page_template() === 'page-pricing.php') {
+        wp_enqueue_style(
+            'kodus-pricing-calculator',
+            get_stylesheet_directory_uri() . '/assets/css/pricing-calculator.css',
+            ['kodus-retro'],
+            filemtime(get_stylesheet_directory() . '/assets/css/pricing-calculator.css')
+        );
+    }
+
     if (kodus_get_current_page_template() === 'page-managed-qa.php') {
         wp_enqueue_style(
             'kodus-managed-qa-tokens',

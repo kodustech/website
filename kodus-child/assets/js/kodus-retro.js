@@ -675,6 +675,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const pricingLabels = document.querySelectorAll('.pricing__toggle-label');
   const dynamicPrices = document.querySelectorAll('.pricing__price-value--dynamic');
 
+  const teamsUsageNote = document.getElementById('teamsUsageNote');
+  let renderEstimate;
+
   function setPricingPeriod(annual) {
     if (!pricingSwitch) return;
 
@@ -686,7 +689,12 @@ document.addEventListener('DOMContentLoaded', () => {
       label.classList.toggle('pricing__toggle-label--active', annual ? isAnnual : isMonthly);
     });
 
-    // Both billing lines are server-rendered; only highlight the selected one.
+    if (teamsUsageNote) {
+      teamsUsageNote.textContent = annual ? 'Billed annually + AI usage' : '+ AI usage';
+    }
+    renderEstimate?.();
+
+    // Other templates still display both billing periods.
     document.querySelectorAll('.pricing__billing-opt').forEach(opt => {
       opt.classList.toggle('pricing__billing-opt--active', opt.dataset.period === (annual ? 'annual' : 'monthly'));
     });
@@ -713,98 +721,90 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* --- Pricing Calculator --- */
-  const calcSlider = document.getElementById('calcSlider');
-  const calcDevCount = document.getElementById('calcDevCount');
-  const calcModels = document.getElementById('calcModels');
-  const priorityBtns = document.querySelectorAll('.calculator__priority');
-  const sliderMarks = document.querySelectorAll('.calculator__slider-marks span');
+  const estimate = document.getElementById('estimate');
+  const teamsPrice = document.querySelector('.pricing__card--teams .pricing__price-value--dynamic');
+  if (estimate && pricingSwitch && teamsPrice) {
+    const get = key => estimate.querySelector('#kc-' + key);
+    const write = (key, value) => { get(key).textContent = value; };
+    const money = (value, digits = 2) => value.toLocaleString('en-US', {
+      style: 'currency', currency: 'USD', minimumFractionDigits: digits, maximumFractionDigits: digits,
+    });
+    const fields = ['authors', 'avg', 'prs'].map(get);
+    const sliders = [...estimate.querySelectorAll('input[type="range"]')];
+    const limits = sliders.map(slider => Number(slider.max));
+    const billing = estimate.querySelectorAll('.kc-billing button');
+    const reviewsPerPr = Number(estimate.dataset.reviewsPerPr);
+    let [authors, average, prs] = fields.map(field => field.valueAsNumber);
 
-  // LLM cost per dev per month for each model
-  const modelCosts = {
-    'sonnet':       { llmPerDev: 9,   name: 'Sonnet 4.5' },
-    'gemini-pro':   { llmPerDev: 5,   name: 'Gemini Pro' },
-    'chatgpt':      { llmPerDev: 5,   name: 'ChatGPT 5.1' },
-    'haiku':        { llmPerDev: 2.5, name: 'Haiku 4.5' },
-    'gemini-flash': { llmPerDev: 1.5, name: 'Gemini Flash' },
-  };
+    renderEstimate = () => {
+      const annual = pricingSwitch.classList.contains('pricing__switch--annual');
+      const period = annual ? 'annual' : 'monthly';
+      const price = Number(teamsPrice.dataset[period]);
+      const license = authors * price;
+      const reviews = Math.round(prs * reviewsPerPr);
+      // Model prices use 1/10,000 USD. Round once, after multiplying the monthly volume.
+      const rate = Number(estimate.querySelector('input[name="kc-model"]:checked').value);
+      const ai = Math.round(reviews * Math.round(rate * 10000) / 100) / 100;
+      const total = license + ai;
 
-  const kodusPerDev = 10;
+      billing.forEach(button => button.setAttribute('aria-pressed', button.dataset.period === period));
+      write('price', money(price, 0) + ' / author / mo');
+      write('equation', prs.toLocaleString('en-US') + (prs === 1 ? ' PR' : ' PRs') + ' × ' + reviewsPerPr + ' reviews per PR');
+      write('result', (prs === 0 ? '= ' : '≈ ') + reviews.toLocaleString('en-US') + (reviews === 1 ? ' review' : ' reviews') + '/month');
+      write('license', money(license, 0) + '/mo');
+      write('ai', '~' + money(ai) + '/mo');
+      write('note', annual ? money(license * 12, 0) + ' billed annually by Kodus. AI billed separately.' : 'You pay your AI provider directly.');
+      write('caption', annual ? 'Monthly equivalent' : 'Estimated monthly total');
+      write('total', '~' + money(total));
+      write('dev', money(total / authors));
+      write('unit', prs ? money(total / prs) : 'N/A');
+    };
 
-  // Which models are recommended per priority
-  const recommended = {
-    quality: ['sonnet'],
-    balance: ['gemini-pro', 'chatgpt'],
-    cost:    ['haiku', 'gemini-flash'],
-  };
+    function sync(active) {
+      [authors, Number(average.toFixed(4)), prs].forEach((value, index) => {
+        if (active !== fields[index]) fields[index].value = value;
+        const slider = sliders[index];
+        slider.max = Math.max(limits[index], Math.ceil(value), active === slider ? Number(slider.max) : 0);
+        slider.value = value;
+        const fill = (slider.value - slider.min) / (slider.max - slider.min);
+        slider.style.setProperty('--fill', fill * 100 + '%');
+      });
+      renderEstimate();
+    }
 
-  let currentPriority = 'balance';
-
-  function updateCalculator() {
-    if (!calcSlider || !calcModels) return;
-    const devs = parseInt(calcSlider.value);
-    if (calcDevCount) calcDevCount.textContent = devs;
-
-    // Update slider fill via CSS gradient
-    const pct = ((devs - 1) / (1000 - 1)) * 100;
-    calcSlider.style.background = `linear-gradient(to right, var(--color-primary) 0%, var(--color-primary) ${pct}%, var(--color-card-lv3) ${pct}%)`;
-
-    const cards = calcModels.querySelectorAll('.calculator__model');
-    const recs = recommended[currentPriority] || [];
-
-    cards.forEach(card => {
-      const key = card.dataset.model;
-      const cost = modelCosts[key];
-      if (!cost) return;
-
-      const llmTotal = cost.llmPerDev * devs;
-      const licenseTotal = kodusPerDev * devs;
-      const total = llmTotal + licenseTotal;
-
-      card.querySelector('.calculator__llm-total').textContent = `$${llmTotal.toLocaleString()}`;
-      card.querySelector('.calculator__per-dev').textContent = `($${cost.llmPerDev}/dev)`;
-
-      const licensePerDevEls = card.querySelectorAll('.calculator__per-dev');
-      if (licensePerDevEls[1]) licensePerDevEls[1].textContent = `($${kodusPerDev}/dev)`;
-      card.querySelector('.calculator__license-total').textContent = `$${licenseTotal.toLocaleString()}`;
-      card.querySelector('.calculator__model-total-value').textContent = `$${total.toLocaleString()}`;
-
-      // Recommended state
-      const isRec = recs.includes(key);
-      card.classList.toggle('calculator__model--recommended', isRec);
-
-      let recEl = card.querySelector('.calculator__model-recommended');
-      if (isRec && !recEl) {
-        recEl = document.createElement('span');
-        recEl.className = 'calculator__model-recommended';
-        recEl.innerHTML = '&#10003; Recommended for you';
-        card.appendChild(recEl);
-      } else if (!isRec && recEl) {
-        recEl.remove();
+    function edit(input, index) {
+      if (input.value === '') return;
+      const value = Math.min(Number(input.max), Math.max(Number(input.min), input.valueAsNumber));
+      if (index === 2) {
+        prs = Math.min(authors * Number(fields[1].max), Math.round(value));
+        average = prs / authors;
+      } else {
+        if (index === 0) authors = Math.round(value);
+        else average = value;
+        average = Math.min(average, Number(fields[2].max) / authors);
+        prs = Math.round(average * authors + 1e-8);
       }
+      sync(input);
+    }
+
+    fields.forEach((field, index) => {
+      field.addEventListener('input', () => edit(field, index));
+      field.addEventListener('blur', () => sync());
+      field.addEventListener('keydown', event => {
+        if (event.key === 'Enter') field.blur();
+      });
+      const slider = sliders[index];
+      slider.addEventListener('input', () => edit(slider, index));
+      slider.addEventListener('change', () => sync());
     });
+    estimate.querySelectorAll('input[name="kc-model"]').forEach(radio => {
+      radio.addEventListener('change', renderEstimate);
+    });
+    billing.forEach(button => button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') !== 'true') pricingSwitch.click();
+    }));
+    sync();
   }
-
-  calcSlider?.addEventListener('input', updateCalculator);
-
-  sliderMarks.forEach(mark => {
-    mark.addEventListener('click', () => {
-      if (!calcSlider) return;
-      calcSlider.value = mark.dataset.val;
-      updateCalculator();
-    });
-  });
-
-  priorityBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      priorityBtns.forEach(b => b.classList.remove('calculator__priority--active'));
-      btn.classList.add('calculator__priority--active');
-      currentPriority = btn.dataset.priority;
-      updateCalculator();
-    });
-  });
-
-  // Initial render
-  updateCalculator();
 
   /* --- ROI Calculator --- */
   const roiDevs = document.getElementById('roiDevs');

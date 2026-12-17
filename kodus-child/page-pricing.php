@@ -91,13 +91,9 @@
               <div class="pricing__price">
                 <span class="pricing__price-currency">$</span>
                 <span class="pricing__price-value pricing__price-value--dynamic" data-monthly="10" data-annual="8">10</span>
-                <span class="pricing__price-period">/mo per dev</span>
+                <span class="pricing__price-period">/dev/month</span>
               </div>
-              <p class="pricing__price-note">+ Tokens per dev</p>
-              <ul class="pricing__billing">
-                <li class="pricing__billing-opt pricing__billing-opt--active" data-period="monthly">Monthly: $10 per developer per month + tokens, billed monthly.</li>
-                <li class="pricing__billing-opt" data-period="annual">Annual: $8 per developer per month + tokens, billed annually.</li>
-              </ul>
+              <p class="pricing__price-note" id="teamsUsageNote">+ AI usage</p>
               <p class="pricing__price-detail">Tokens included during the free trial. No API key required.</p>
 
               <a href="https://app.kodus.io/sign-up" class="btn btn--primary pricing__cta" id="pricingTeamsStartFreeTrialBtn">Start Free Trial</a>
@@ -274,9 +270,11 @@
     <section class="calculator">
       <div class="container">
         <h2 class="section-title">Pricing Calculator</h2>
-        <p class="calculator__subtitle">Compare estimated costs for each AI model option, based on how teams use Kodus. Costs may vary by usage.</p>
+        <p class="calculator__subtitle">
+          Estimate your monthly Teams and AI costs based on how many PRs your team opens.
+        </p>
 
-        <div class="calculator__window">
+        <div class="calculator__window" id="estimate" data-reviews-per-pr="2.12">
           <div class="calculator__window-bar">
             <div class="pricing__card-dots">
               <span class="pricing__card-dot"></span>
@@ -285,140 +283,158 @@
             </div>
             <span class="pricing__card-bar-title">cost_calculator.exe</span>
           </div>
-
           <div class="calculator__body">
             <div class="calculator__card-scanlines"></div>
-
-            <!-- Priority selector -->
-            <div class="calculator__section">
-              <h3 class="calculator__label">What do you want to prioritize?</h3>
-              <div class="calculator__priorities">
-                <button class="calculator__priority" data-priority="quality">Highest review quality</button>
-                <button class="calculator__priority calculator__priority--active" data-priority="balance">Best quality–cost balance</button>
-                <button class="calculator__priority" data-priority="cost">Lowest possible cost</button>
+            <div class="kc-heading">
+              <strong>Teams plan</strong>
+              <div class="kc-billing" role="group" aria-label="Teams billing">
+                <button type="button" data-period="monthly" aria-pressed="true">Monthly</button>
+                <button type="button" data-period="annual" aria-pressed="false">Annual</button>
               </div>
             </div>
-
-            <!-- Developer slider -->
-            <div class="calculator__section">
-              <h3 class="calculator__label">Number of Developers: <span class="calculator__dev-count" id="calcDevCount">30</span></h3>
-              <div class="calculator__slider-wrap">
-                <input type="range" class="calculator__slider" id="calcSlider" min="1" max="1000" value="30">
-                <div class="calculator__slider-marks">
-                  <span data-val="1">1</span>
-                  <span data-val="10">10</span>
-                  <span data-val="50">50</span>
-                  <span data-val="100">100</span>
-                  <span data-val="300">300</span>
-                  <span data-val="600">600</span>
-                  <span data-val="1000">1000</span>
+            <div class="kc-row">
+              <label for="kc-authors">PR authors</label>
+              <input type="range" min="1" max="100" value="30" aria-label="PR authors" />
+              <input type="number" id="kc-authors" min="1" max="10000" value="30" inputmode="numeric" />
+              <span id="kc-price" class="kc-meta"></span>
+            </div>
+            <div class="kc-row">
+              <label for="kc-avg">PRs per author</label>
+              <input type="range" min="0" max="80" step=".01" value="40" aria-label="Monthly PRs per author" />
+              <input type="number" id="kc-avg" min="0" max="10000" step="any" value="40" inputmode="decimal" />
+              <span class="kc-meta">Monthly average</span>
+            </div>
+            <div class="kc-row kc-volume">
+              <label for="kc-prs">PRs per month</label>
+              <input type="range" min="0" max="3000" value="1200" aria-label="Total PRs per month" />
+              <input type="number" id="kc-prs" min="0" max="1000000" value="1200" inputmode="numeric" />
+              <span class="kc-meta">Unique PRs</span>
+              <div class="kc-math">
+                <output id="kc-reviews" for="kc-authors kc-avg kc-prs">
+                  <span id="kc-equation"></span>
+                  <strong id="kc-result"></strong>
+                </output>
+                <p>This average includes repeat reviews after changes to the same PR.</p>
+              </div>
+            </div>
+            <fieldset class="kc-models" aria-describedby="kc-hint">
+              <legend>
+                <span>Review model</span>
+                <small>USD per review</small>
+              </legend>
+              <div class="kc-grid">
+                <label class="kc-choice">
+                  <input type="radio" name="kc-model" value="0.9625" checked />
+                  <span>GPT Sol</span>
+                  <small>$0.96</small>
+                </label>
+                <label class="kc-choice">
+                  <input type="radio" name="kc-model" value="6.6840" />
+                  <span>GPT Astra</span>
+                  <small>$6.68</small>
+                </label>
+                <label class="kc-choice">
+                  <input type="radio" name="kc-model" value="0.2708" />
+                  <span>GPT Terra</span>
+                  <small>$0.27</small>
+                </label>
+                <label class="kc-choice">
+                  <input type="radio" name="kc-model" value="0.0967" />
+                  <span>DeepSeek Flash</span>
+                  <small>$0.10</small>
+                </label>
+                <label class="kc-choice">
+                  <input type="radio" name="kc-model" value="0.9220" />
+                  <span>Claude Opus</span>
+                  <small>$0.92</small>
+                </label>
+                <label class="kc-choice">
+                  <input type="radio" name="kc-model" value="0.8518" />
+                  <span>Claude Sonnet</span>
+                  <small>$0.85</small>
+                </label>
+                <label class="kc-choice">
+                  <input type="radio" name="kc-model" value="0.2223" />
+                  <span>Claude Haiku</span>
+                  <small>$0.22</small>
+                </label>
+                <label class="kc-choice">
+                  <input type="radio" name="kc-model" value="0.0482" />
+                  <span>GLM Flash</span>
+                  <small>$0.05</small>
+                </label>
+              </div>
+              <p id="kc-hint">These USD estimates use public rates. Costs vary with PR size and model version.</p>
+            </fieldset>
+            <div class="kc-summary" aria-live="polite">
+              <div class="kc-breakdown">
+                <div class="kc-cost">
+                  <span>Teams license</span>
+                  <strong id="kc-license"></strong>
+                </div>
+                <div class="kc-cost">
+                  <span>AI provider (BYOK)</span>
+                  <strong id="kc-ai"></strong>
+                </div>
+                <small id="kc-note"></small>
+              </div>
+              <div class="kc-total">
+                <div class="kc-unit">
+                  <div>
+                    <small>Total per developer</small>
+                    <span id="kc-dev"></span>
+                  </div>
+                  <div>
+                    <small>Total per PR</small>
+                    <span id="kc-unit"></span>
+                  </div>
+                </div>
+                <div class="kc-sum">
+                  <small id="kc-caption"></small>
+                  <strong id="kc-total"></strong>
                 </div>
               </div>
             </div>
-
-            <!-- Model cards -->
-            <div class="calculator__models" id="calcModels">
-
-              <div class="calculator__model" data-model="sonnet">
-                <h4 class="calculator__model-name">Sonnet 4.5</h4>
-                <p class="calculator__model-plan">TEAMS PLAN</p>
-                <div class="calculator__model-rows">
-                  <div class="calculator__model-row">
-                    <span class="calculator__model-row-label">LLM cost</span>
-                    <span class="calculator__model-row-value"><strong class="calculator__llm-total">$270</strong> <span class="calculator__per-dev">($9/dev)</span></span>
-                  </div>
-                  <div class="calculator__model-row">
-                    <span class="calculator__model-row-label">Kodus license</span>
-                    <span class="calculator__model-row-value"><strong class="calculator__license-total">$300</strong> <span class="calculator__per-dev">($10/dev)</span></span>
-                  </div>
-                </div>
-                <div class="calculator__model-total">
-                  <span class="calculator__model-total-value">$570</span>
-                  <span class="calculator__model-total-period">per month</span>
-                </div>
-              </div>
-
-              <div class="calculator__model" data-model="gemini-pro">
-                <h4 class="calculator__model-name">Gemini Pro</h4>
-                <p class="calculator__model-plan">TEAMS PLAN</p>
-                <div class="calculator__model-rows">
-                  <div class="calculator__model-row">
-                    <span class="calculator__model-row-label">LLM cost</span>
-                    <span class="calculator__model-row-value"><strong class="calculator__llm-total">$150</strong> <span class="calculator__per-dev">($5/dev)</span></span>
-                  </div>
-                  <div class="calculator__model-row">
-                    <span class="calculator__model-row-label">Kodus license</span>
-                    <span class="calculator__model-row-value"><strong class="calculator__license-total">$300</strong> <span class="calculator__per-dev">($10/dev)</span></span>
-                  </div>
-                </div>
-                <div class="calculator__model-total">
-                  <span class="calculator__model-total-value">$450</span>
-                  <span class="calculator__model-total-period">per month</span>
-                </div>
-                <span class="calculator__model-recommended">&#10003; Recommended for you</span>
-              </div>
-
-              <div class="calculator__model" data-model="chatgpt">
-                <h4 class="calculator__model-name">ChatGPT 5.1</h4>
-                <p class="calculator__model-plan">TEAMS PLAN</p>
-                <div class="calculator__model-rows">
-                  <div class="calculator__model-row">
-                    <span class="calculator__model-row-label">LLM cost</span>
-                    <span class="calculator__model-row-value"><strong class="calculator__llm-total">$150</strong> <span class="calculator__per-dev">($5/dev)</span></span>
-                  </div>
-                  <div class="calculator__model-row">
-                    <span class="calculator__model-row-label">Kodus license</span>
-                    <span class="calculator__model-row-value"><strong class="calculator__license-total">$300</strong> <span class="calculator__per-dev">($10/dev)</span></span>
-                  </div>
-                </div>
-                <div class="calculator__model-total">
-                  <span class="calculator__model-total-value">$450</span>
-                  <span class="calculator__model-total-period">per month</span>
-                </div>
-                <span class="calculator__model-recommended">&#10003; Recommended for you</span>
-              </div>
-
-              <div class="calculator__model" data-model="haiku">
-                <h4 class="calculator__model-name">Haiku 4.5</h4>
-                <p class="calculator__model-plan">TEAMS PLAN</p>
-                <div class="calculator__model-rows">
-                  <div class="calculator__model-row">
-                    <span class="calculator__model-row-label">LLM cost</span>
-                    <span class="calculator__model-row-value"><strong class="calculator__llm-total">$75</strong> <span class="calculator__per-dev">($2.5/dev)</span></span>
-                  </div>
-                  <div class="calculator__model-row">
-                    <span class="calculator__model-row-label">Kodus license</span>
-                    <span class="calculator__model-row-value"><strong class="calculator__license-total">$300</strong> <span class="calculator__per-dev">($10/dev)</span></span>
-                  </div>
-                </div>
-                <div class="calculator__model-total">
-                  <span class="calculator__model-total-value">$375</span>
-                  <span class="calculator__model-total-period">per month</span>
-                </div>
-              </div>
-
-              <div class="calculator__model" data-model="gemini-flash">
-                <h4 class="calculator__model-name">Gemini Flash</h4>
-                <p class="calculator__model-plan">TEAMS PLAN</p>
-                <div class="calculator__model-rows">
-                  <div class="calculator__model-row">
-                    <span class="calculator__model-row-label">LLM cost</span>
-                    <span class="calculator__model-row-value"><strong class="calculator__llm-total">$45</strong> <span class="calculator__per-dev">($1.5/dev)</span></span>
-                  </div>
-                  <div class="calculator__model-row">
-                    <span class="calculator__model-row-label">Kodus license</span>
-                    <span class="calculator__model-row-value"><strong class="calculator__license-total">$300</strong> <span class="calculator__per-dev">($10/dev)</span></span>
-                  </div>
-                </div>
-                <div class="calculator__model-total">
-                  <span class="calculator__model-total-value">$345</span>
-                  <span class="calculator__model-total-period">per month</span>
-                </div>
-              </div>
-
-            </div>
-
-            <p class="calculator__footnote">All prices shown are per month</p>
+            <details>
+              <summary>How we estimate review costs</summary>
+              <p>We start with 40 PRs per author per month. You can change that example to match your team.</p>
+              <p>
+                From Nov 17 to Dec 16, 2026, Kodus Cloud completed 110,750 reviews on 52,207 PRs after we excluded
+                likely bots and unknown authors. That’s 2.12 reviews per PR on average, including repeat reviews after
+                code changes.
+              </p>
+              <p>
+                We could price every recorded task in 71,050 reviews (64.2%). We used the Dec 17, 2026
+                <a href="https://models.dev/api.json">Models.dev catalog</a>
+                to estimate each task’s cost. A review can use different models for different tasks. We grouped
+                reviews by the model that used the most tokens during code review, then averaged the full cost of each
+                review within its group.
+              </p>
+              <p>
+                Those averages are $0.9625 for
+                <a href="https://developers.openai.com/api/docs/pricing/">GPT-6.2 Sol</a>, $0.9220 for
+                <a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude Opus 5.5</a>, $0.8518 for Sonnet 5.5, $0.2223 for Haiku 5.5 and $0.0967 for
+                <a href="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek Flash</a>
+                through the direct API.
+              </p>
+              <p>
+                For the same period, we estimated $0.2708 per review for GPT-6.1 Terra across 1,325 reviews from 11
+                organizations. GLM-5.3 Flash averaged $0.0482 across 711 reviews from 10 organizations using direct
+                API rates. Other providers may charge different rates for the same model.
+              </p>
+              <p>
+                We had too few GPT Astra reviews to use an average. To estimate $6.6840 per review, we applied
+                <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">GPT-6.3 Astra rates</a>
+                to the token usage of 110,590 reviews as if Astra handled every task. We accounted for cache reads and
+                writes. A usage record can combine several calls, so applying long-context rates to the whole record
+                can overstate costs.
+              </p>
+              <p>
+                We round PRs and reviews to whole numbers. We show prices per review to the nearest cent and use four
+                decimal places for the calculation. Both per-developer and per-PR totals include AI usage and one
+                Teams seat per author.
+              </p>
+            </details>
           </div>
         </div>
 
