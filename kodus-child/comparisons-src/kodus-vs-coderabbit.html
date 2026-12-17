@@ -1618,7 +1618,7 @@
                 <tr>
                   <td>Pricing</td>
                   <td><span class="kvc-price-value">$10/user + BYOK</span></td>
-                  <td><span class="kvc-price-value">$24 - $30/user</span></td>
+                  <td><span class="kvc-price-value">$1 - $3/review</span></td>
                 </tr>
               </tbody>
             </table>
@@ -1962,7 +1962,7 @@
                   <span class="faq__toggle">+</span>
                 </button>
                 <div class="faq__answer">
-                  <p>Kodus Teams is $10/dev/month monthly or $8/dev/month on annual prepay, plus your own model bill (you bring your LLM key). CodeRabbit Pro is $24/dev/month annual prepay with the LLM bundled; CodeRabbit Pro Plus is $48/dev/month annual. CodeRabbit is free forever for public repositories. Kodus self-hosted is free for any repo under AGPLv3 with the same model setup. Numbers reflect public pricing pages as of 2026-05; verify before locking a budget.</p>
+                  <p>Kodus Teams is $10/dev/month monthly or $8/dev/month on annual prepay, plus your own model bill (you bring your LLM key). CodeRabbit charges per review, with the LLM bundled: $1 for up to 25 files on Essentials and $3 for up to 50 files on Advanced, and every reviewed push counts as a new review. CodeRabbit is free forever for public repositories. Kodus self-hosted is free for any repo under AGPLv3 with the same model setup. Numbers reflect public pricing pages; verify before locking a budget.</p>
                 </div>
               </div>
 
@@ -2690,9 +2690,9 @@
     "description": "Cloud AI code review with bundled LLM. .coderabbit.yaml config supports path_instructions in natural language per path glob. Free forever for public repositories. Self-hosting only on the Enterprise tier.",
     "offers": {
       "@type": "Offer",
-      "price": "24",
+      "price": "1",
       "priceCurrency": "USD",
-      "description": "Pro plan at $24 per user per month annual prepay. Pro Plus at $48 per user per month annual. Free plan for public repos. Enterprise (self-host, EU SaaS) by contact sales."
+      "description": "Essentials at $1 per review of up to 25 files. Advanced at $3 per review of up to 50 files. Free plan for public repos. Enterprise (self-host, EU SaaS) by contact sales."
     }
   }
   </script>
@@ -2716,7 +2716,7 @@
       {"@type": "PropertyValue", "name": "Technical-debt backlog", "value": "Kodus: Yes; CodeRabbit: No"},
       {"@type": "PropertyValue", "name": "Noise filters (limit and severity)", "value": "Kodus: Yes; CodeRabbit: No"},
       {"@type": "PropertyValue", "name": "Self-host option", "value": "Kodus: Yes (free, AGPLv3); CodeRabbit: Enterprise tier only"},
-      {"@type": "PropertyValue", "name": "Pricing", "value": "Kodus: $10/user/month + BYOK ($8 annual); CodeRabbit: Pro $24/user/month annual, Pro Plus $48/user/month annual"}
+      {"@type": "PropertyValue", "name": "Pricing", "value": "Kodus: $10/user/month + BYOK ($8 annual); CodeRabbit: Essentials $1 per review (up to 25 files), Advanced $3 per review (up to 50 files)"}
     ]
   }
   </script>
@@ -2726,7 +2726,7 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      {"@type": "Question", "name": "How does pricing compare between Kodus and CodeRabbit?", "acceptedAnswer": {"@type": "Answer", "text": "Kodus Teams is $10 per developer per month monthly or $8 per developer per month annual prepay, plus your own model bill. CodeRabbit Pro is $24 per developer per month annual prepay with the LLM bundled; CodeRabbit Pro Plus is $48 per developer per month annual. CodeRabbit is free forever for public repositories. Kodus self-hosted is free for any repo under AGPLv3."}},
+      {"@type": "Question", "name": "How does pricing compare between Kodus and CodeRabbit?", "acceptedAnswer": {"@type": "Answer", "text": "Kodus Teams is $10 per developer per month monthly or $8 per developer per month annual prepay, plus your own model bill. CodeRabbit charges per review, with the LLM bundled: $1 for up to 25 files on Essentials and $3 for up to 50 files on Advanced, and every reviewed push counts as a new review. CodeRabbit is free forever for public repositories. Kodus self-hosted is free for any repo under AGPLv3."}},
       {"@type": "Question", "name": "Is either tool open source?", "acceptedAnswer": {"@type": "Answer", "text": "Kodus is open source under AGPLv3 (github.com/kodustech/kodus-ai). You can self-host, fork, audit the code. CodeRabbit is closed source; their agent ships as a managed service."}},
       {"@type": "Question", "name": "Can I bring my own LLM (BYOK)?", "acceptedAnswer": {"@type": "Answer", "text": "Kodus yes, end to end. Point three env vars at any OpenAI-compatible provider and the agent calls your account directly with zero markup. CodeRabbit bundles the LLM internally; you cannot swap the provider or see token-level cost."}},
       {"@type": "Question", "name": "Is there a self-hosted option?", "acceptedAnswer": {"@type": "Answer", "text": "Kodus self-hosted is free under AGPLv3 and runs with Docker Compose. CodeRabbit offers self-hosting only on the Enterprise tier (contact sales)."}},
