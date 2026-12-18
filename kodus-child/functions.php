@@ -1364,6 +1364,74 @@ function kodus_link_dpa_in_terms($content) {
 }
 
 // ═══════════════════════════════════════════════════════════════
+// 12b. BLOG POST INDEX — terminal-style table of contents
+// ═══════════════════════════════════════════════════════════════
+
+// Give each H2 in a post a stable id, so the index and shared #links work
+// before any JS runs. Headings that already have an id are left alone.
+add_filter('the_content', 'kodus_toc_heading_ids', 25);
+function kodus_toc_heading_ids($content) {
+    if (!is_singular('post') || !in_the_loop() || !is_main_query()) {
+        return $content;
+    }
+
+    $used = [];
+    return preg_replace_callback(
+        '/<h2(\s[^>]*)?>(.*?)<\/h2>/is',
+        function ($m) use (&$used) {
+            $attrs = isset($m[1]) ? $m[1] : '';
+            if (preg_match('/\sid\s*=/i', $attrs)) {
+                return $m[0];
+            }
+            $base = sanitize_title(wp_strip_all_tags($m[2]));
+            if ($base === '') {
+                $base = 'section';
+            }
+            $id = $base;
+            $n = 2;
+            while (isset($used[$id])) {
+                $id = $base . '-' . $n++;
+            }
+            $used[$id] = true;
+            return '<h2' . $attrs . ' id="' . esc_attr($id) . '">' . $m[2] . '</h2>';
+        },
+        $content
+    );
+}
+
+add_action('wp_enqueue_scripts', 'kodus_enqueue_toc_assets', 1001);
+function kodus_enqueue_toc_assets() {
+    if (!is_singular('post')) {
+        return;
+    }
+
+    $dir = get_stylesheet_directory();
+    $uri = get_stylesheet_directory_uri();
+
+    wp_enqueue_style(
+        'kodus-toc',
+        $uri . '/assets/css/kodus-toc.css',
+        ['kodus-retro'],
+        filemtime($dir . '/assets/css/kodus-toc.css')
+    );
+
+    wp_enqueue_script(
+        'kodus-toc',
+        $uri . '/assets/js/kodus-toc.js',
+        [],
+        filemtime($dir . '/assets/js/kodus-toc.js'),
+        true
+    );
+
+    $lang = function_exists('pll_current_language') ? pll_current_language() : 'pt';
+    wp_localize_script('kodus-toc', 'kodusToc', [
+        'lang'        => $lang === 'en' ? 'en' : 'pt',
+        'img'         => $uri . '/assets/img/ai/',
+        'minHeadings' => 4,
+    ]);
+}
+
+// ═══════════════════════════════════════════════════════════════
 // 13. BLOG PAGE — AJAX handler + JS
 // ═══════════════════════════════════════════════════════════════
 require_once get_stylesheet_directory() . '/inc/ajax-blog.php';
