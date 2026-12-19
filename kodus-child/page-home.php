@@ -178,7 +178,7 @@
 
         <!-- Retro OS window — client logos -->
         <div class="hero__clients">
-          <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/kody-paws.webp" alt="" class="hero__kody-paws fade-in">
+          <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/kody-paws-220.webp" alt="" class="hero__kody-paws fade-in">
           <div class="retro-window">
             <div class="retro-window__bar">
               <span class="retro-window__bar-title">trusted_by.exe</span>
@@ -214,7 +214,7 @@
                   <span class="cartridge__led cartridge__led--green"></span>
                 </div>
                 <div class="cartridge__screen-body cartridge__screen-body--love">
-                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/kody-love.webp" alt="Kody Love" class="kody-love">
+                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/kody-love-210.webp" alt="Kody Love" class="kody-love">
                   <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/coracao.webp" alt="" class="pixel-heart heart-1">
                   <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/coracao.webp" alt="" class="pixel-heart heart-2">
                   <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/coracao.webp" alt="" class="pixel-heart heart-3">
@@ -243,7 +243,7 @@
                   <span class="cartridge__led cartridge__led--blue"></span>
                 </div>
                 <div class="cartridge__screen-body cartridge__screen-body--config">
-                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/kody-config.webp" alt="Kody Configs" class="kody-config">
+                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/kody-config-256.webp" alt="Kody Configs" class="kody-config">
                   <svg class="pixel-gear gear-1" viewBox="0 0 24 24" fill="#30304B"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
                   <svg class="pixel-gear gear-2" viewBox="0 0 24 24" fill="#30304B"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
                   <svg class="pixel-gear gear-3" viewBox="0 0 24 24" fill="#30304B"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
@@ -272,9 +272,9 @@
                 </div>
                 <div class="cartridge__screen-body cartridge__screen-body--tax">
                   <div class="model-track-wrapper cartridge__models" aria-hidden="true">
-                    <div class="model-track move-right"><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/anthropic.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/open-ai.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/gemini.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/deepsek.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/zai.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/meta.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/grok.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/claude-ai.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/anthropic.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/open-ai.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/gemini.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/deepsek.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/zai.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/meta.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/grok.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/claude-ai.webp" class="track-icon" alt=""></div>
+                    <div class="model-track move-right"><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/anthropic-72.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/open-ai-72.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/gemini-72.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/deepsek-72.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/zai-72.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/meta-72.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/grok-72.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/claude-ai-72.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/anthropic-72.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/open-ai-72.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/gemini-72.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/deepsek-72.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/zai-72.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/meta-72.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/grok-72.webp" class="track-icon" alt=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/claude-ai-72.webp" class="track-icon" alt=""></div>
                   </div>
-                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/kody-taxa.webp" alt="Kody Zero Markup" class="kody-taxa">
+                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/kody-taxa-256.webp" alt="Kody Zero Markup" class="kody-taxa">
                 </div>
               </div>
               <div class="cartridge__title-area">
@@ -405,23 +405,23 @@
                   <!-- Icon removed -->
                 </div>
                 <div class="vcr__body vcr__panel vcr__panel--active" data-file="FILE_01.DAT">
-                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/kody-poeta.webp" alt="" class="vcr__image" loading="lazy" decoding="async">
+                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/kody-poeta-256.webp" alt="" class="vcr__image" loading="lazy" decoding="async">
                   <p class="vcr__text">You want a poem in every pull request.</p>
                 </div>
                 <div class="vcr__body vcr__panel" data-file="FILE_02.DAT">
-                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/kody-money.webp" alt="" class="vcr__image" loading="lazy" decoding="async">
+                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/kody-money-256.webp" alt="" class="vcr__image" loading="lazy" decoding="async">
                   <p class="vcr__text">You want one vendor picking your models and marking up every token.</p>
                 </div>
                 <div class="vcr__body vcr__panel" data-file="FILE_03.DAT">
-                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/kody-good-vibes.webp" alt="" class="vcr__image" loading="lazy" decoding="async">
+                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/kody-good-vibes-280.webp" alt="" class="vcr__image" loading="lazy" decoding="async">
                   <p class="vcr__text">You think every team should review by its own rules.</p>
                 </div>
                 <div class="vcr__body vcr__panel" data-file="FILE_04.DAT">
-                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/kody-noise.webp" alt="" class="vcr__image" loading="lazy" decoding="async">
+                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/kody-noise-280.webp" alt="" class="vcr__image" loading="lazy" decoding="async">
                   <p class="vcr__text">You enjoy 50 auto-generated comments on every pull request.</p>
                 </div>
                 <div class="vcr__body vcr__panel" data-file="FILE_05.DAT">
-                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/kody-waiting.webp" alt="" class="vcr__image" loading="lazy" decoding="async">
+                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/kody-waiting-280.webp" alt="" class="vcr__image" loading="lazy" decoding="async">
                   <p class="vcr__text">You like waiting for your review quota to reset before you can push again.</p>
                 </div>
                 <div class="vcr__slide-bottom">
@@ -1241,8 +1241,8 @@
             <div class="pixel-cloud" style="top:15%;left:12%;--s:1.5;animation:float-cloud 30s linear infinite"></div>
             <div class="pixel-cloud" style="top:30%;left:72%;--s:1.2;opacity:0.5;animation:float-cloud 45s linear infinite reverse"></div>
             <div class="pixel-cloud" style="top:8%;left:50%;--s:1;opacity:0.4;animation:float-cloud 60s linear infinite"></div>
-            <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/castle.webp" alt="Castle" class="home-security__castle">
-            <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/kody-guard.webp" alt="Kody Guard" class="home-security__guard">
+            <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/castle-560.webp" alt="Castle" class="home-security__castle">
+            <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/kody-guard-260.webp" alt="Kody Guard" class="home-security__guard">
           </div>
           <div class="home-security__copy">
             <span class="home-security__eyebrow">// privacy_security.mod</span>

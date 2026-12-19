@@ -1,0 +1,13 @@
+{
+  "name": "kodus-critical-css",
+  "private": true,
+  "type": "module",
+  "description": "Regenerates kodus-child/assets/css/critical/*.css (above-the-fold CSS inlined on retro pages).",
+  "scripts": {
+    "generate": "node generate.mjs"
+  },
+  "dependencies": {
+    "clean-css": "^5.3.3",
+    "critical": "^7.2.1"
+  }
+}
