@@ -20,7 +20,15 @@ const css = (f) => path.join(theme, 'assets/css', f);
 const base = (process.env.BASE_URL || 'http://localhost:8088').replace(/\/$/, '');
 
 const TARGETS = {
-  homepage: { urls: ['/'], css: ['kodus-retro.css'] },
+  // `extra`: above-the-fold rules that live in a page template's inline <style>
+  // further down the HTML. Without the old render-blocking stylesheet the browser
+  // paints before that <style> is parsed, so they must be in the critical CSS.
+  // Keep in sync with the "Hero background" block in page-home.php.
+  homepage: {
+    urls: ['/'],
+    css: ['kodus-retro.css'],
+    extra: `.hero{position:relative}.hero-circuit{position:absolute;left:50%;top:64px;transform:translateX(-50%);width:min(100%,1600px);height:auto;pointer-events:none;z-index:0;display:none}@media(min-width:1200px){.hero-circuit{display:block}}.hc-trace{fill:none;stroke:var(--color-card-lv3);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:0 9}.hc-sq{fill:none;stroke:var(--color-card-lv3);stroke-width:2}.hc-dot{fill:var(--color-primary);opacity:.85;animation:hc-blink 4s ease-in-out infinite}.hc-dot--1{animation-delay:-1s}.hc-dot--2{animation-delay:-2s}.hc-dot--3{animation-delay:-3s}@keyframes hc-blink{0%,100%{opacity:.35}50%{opacity:.9}}.hc-bubble rect:first-child{fill:none;stroke:var(--color-card-lv3);stroke-width:2}.hc-bubble path{fill:none;stroke:var(--color-card-lv3);stroke-width:2;stroke-linejoin:round}.hc-bubble-dot{fill:var(--color-primary);opacity:.7;animation:hc-typing 1.6s steps(1) infinite}.hc-bubble-dot:nth-of-type(3){animation-delay:.2s}.hc-bubble-dot:nth-of-type(4){animation-delay:.4s}@keyframes hc-typing{0%,60%{opacity:.25}30%{opacity:.8}}@media(prefers-reduced-motion:reduce){.hc-dot,.hc-bubble-dot{animation:none}}/* set_rules: a Kody Rule card (same fields as the app) being written */.srules{width:100%;max-width:286px;font-family:var(--font-mono)}`,
+  },
   pricing: { urls: ['/pricing/'], css: ['kodus-retro.css', 'pricing-calculator.css'] },
   // One file serves every blog post (single.php): render a few with different
   // shapes (pt/en, long titles, with/without TOC) and merge.
@@ -58,7 +66,7 @@ for (const name of names) {
     console.log(`${name} ${u}: ${out.length} bytes`);
   }
   // Drop @font-face: fonts are declared once in kodus_font_faces_css().
-  const merged = new CleanCSS({ level: 2 }).minify(parts.join('\n')).styles.replace(/@font-face\{[^}]*\}/g, '');
+  const merged = new CleanCSS({ level: 2 }).minify([...parts, t.extra || ''].join('\n')).styles.replace(/@font-face\{[^}]*\}/g, '');
   const file = css(`critical/${name}.css`);
   writeFileSync(file, merged);
   console.log(`wrote ${path.relative(process.cwd(), file)} (${merged.length} bytes)`);
