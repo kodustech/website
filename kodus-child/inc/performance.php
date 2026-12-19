@@ -51,9 +51,20 @@ function kodus_font_faces_css() {
     // Kodus Pixel (display face) + its line-height overrides. Same rules as
     // assets/css/kodus-font-pixel.css, inlined so the H1 never waits on a
     // stylesheet request.
+    // The woff2 itself (3.7 KB) is embedded as a data: URI: it sets the H1,
+    // usually the LCP element, and if it arrived after first paint the
+    // headline would re-wrap (size-adjust 138%) and push the hero down.
     $pixel_path = get_stylesheet_directory() . '/assets/css/kodus-font-pixel.css';
     $pixel = is_readable($pixel_path) ? (string) file_get_contents($pixel_path) : '';
     if ($pixel !== '') {
+        $woff2 = get_stylesheet_directory() . '/assets/fonts/KodusPixel-Regular.woff2';
+        if (is_readable($woff2)) {
+            $data = 'data:font/woff2;base64,' . base64_encode((string) file_get_contents($woff2));
+            $pixel = str_replace("url('../fonts/KodusPixel-Regular.woff2')", "url(" . $data . ")", $pixel);
+            // Nothing to wait for over the network, so hold the text for the
+            // few ms it takes to decode instead of painting Georgia first.
+            $pixel = str_replace('font-display: swap;', 'font-display: block;', $pixel);
+        }
         $pixel = str_replace("url('../fonts/", "url('" . $base, $pixel);
         $pixel = preg_replace('!/\*.*?\*/!s', '', $pixel);
         $pixel = preg_replace('/\s+/', ' ', $pixel);
@@ -70,12 +81,16 @@ function kodus_output_fonts() {
         return;
     }
     $base = get_stylesheet_directory_uri() . '/assets/fonts/';
-    // Kodus Pixel sets every retro H1; Inter is the body face (pricing LCP is
-    // a paragraph); JetBrains Mono is the nav/UI face.
-    foreach (['KodusPixel-Regular.woff2', 'Inter-latin.woff2', 'JetBrainsMono-latin.woff2'] as $file) {
+    // Inter is the body face (pricing LCP is a paragraph); JetBrains Mono is
+    // the nav/UI face. Kodus Pixel needs no request (embedded below).
+    foreach (['Inter-latin.woff2', 'JetBrainsMono-latin.woff2'] as $file) {
         printf('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url($base . $file));
     }
     echo '<style id="kodus-fonts">' . kodus_font_faces_css() . "</style>\n";
+    // Start decoding the embedded Kodus Pixel now, while the rest of the HTML
+    // is still arriving. Left to the first layout, it lands a frame late and
+    // the H1 re-wraps (CLS).
+    echo "<script>document.fonts&&document.fonts.load&&document.fonts.load('1em \"Kodus Pixel\"');</script>\n";
 }
 
 /**

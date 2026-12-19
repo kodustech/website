@@ -51,7 +51,8 @@ for (const name of names) {
       css: t.css.map(css),
       dimensions: DIMENSIONS,
       inline: false,
-      penthouse: { timeout: 120000, renderWaitTime: 300, forceInclude: [':root', 'html', 'body'] },
+      request: { https: { rejectUnauthorized: false } },
+      penthouse: { timeout: 120000, renderWaitTime: 300, forceInclude: [':root', 'html', 'body', /:has\(/] },
     });
     parts.push(out);
     console.log(`${name} ${u}: ${out.length} bytes`);
