@@ -41,7 +41,7 @@
             <div class="pricing__card-body">
               <div class="pricing__card-scanlines"></div>
 
-              <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/kody-community2.webp" alt="Kody Community" class="pricing__plan-kody pricing__plan-kody--community">
+              <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/kody-community2-344.webp" alt="Kody Community" class="pricing__plan-kody pricing__plan-kody--community" width="344" height="247">
               <h3 class="pricing__plan-name">Community</h3>
               <p class="pricing__plan-desc">For indie devs, students and small teams getting started.</p>
 
@@ -84,7 +84,7 @@
             <div class="pricing__card-body">
               <div class="pricing__card-scanlines"></div>
 
-              <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/kody-team.webp" alt="Kody Team" class="pricing__plan-kody pricing__plan-kody--team">
+              <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/kody-team-344.webp" alt="Kody Team" class="pricing__plan-kody pricing__plan-kody--team" width="344" height="247">
               <h3 class="pricing__plan-name">Teams</h3>
               <p class="pricing__plan-desc">For growing teams that need advanced features and priority support.</p>
 
@@ -129,7 +129,7 @@
             <div class="pricing__card-body">
               <div class="pricing__card-scanlines"></div>
 
-              <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/kody-enterprise.webp" alt="Kody Enterprise" class="pricing__plan-kody pricing__plan-kody--enterprise">
+              <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/kody-enterprise-344.webp" alt="Kody Enterprise" class="pricing__plan-kody pricing__plan-kody--enterprise" width="344" height="247">
               <h3 class="pricing__plan-name">Enterprise</h3>
               <p class="pricing__plan-desc">For organizations that need SSO, compliance and dedicated support.</p>
 
@@ -186,10 +186,10 @@
                   <span class="cartridge__led cartridge__led--green"></span>
                 </div>
                 <div class="cartridge__screen-body cartridge__screen-body--love token-info__screen-body--love">
-                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/coin.webp" alt="" class="token-info__coin token-info__coin--1" aria-hidden="true">
-                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/coin.webp" alt="" class="token-info__coin token-info__coin--2" aria-hidden="true">
-                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/coin.webp" alt="" class="token-info__coin token-info__coin--3" aria-hidden="true">
-                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/kody-porta.webp" alt="Kody Porta" class="kody-love token-info__visual-love">
+                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/coin-50.webp" alt="" class="token-info__coin token-info__coin--1" aria-hidden="true" width="50" height="50">
+                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/coin-50.webp" alt="" class="token-info__coin token-info__coin--2" aria-hidden="true" width="50" height="50">
+                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/coin-50.webp" alt="" class="token-info__coin token-info__coin--3" aria-hidden="true" width="50" height="50">
+                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/kody-porta-236.webp" alt="Kody Porta" class="kody-love token-info__visual-love" width="236" height="236">
                 </div>
               </div>
               <div class="cartridge__title-area">
@@ -218,7 +218,7 @@
                   <span class="token-info__pixel-cloud token-info__pixel-cloud--4"></span>
                   <span class="token-info__pixel-cloud token-info__pixel-cloud--5"></span>
                   <span class="token-info__pixel-cloud token-info__pixel-cloud--6"></span>
-                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/kody-montanha.webp" alt="Kody Montanha" class="token-info__visual-mountain">
+                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/kody-montanha-236.webp" alt="Kody Montanha" class="token-info__visual-mountain" width="236" height="236">
                 </div>
               </div>
               <div class="cartridge__title-area">
@@ -241,7 +241,7 @@
                   <span class="cartridge__led cartridge__led--red"></span>
                 </div>
                 <div class="cartridge__screen-body token-info__screen-body token-info__screen-body--panel">
-                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/kody-painel.webp" alt="Kody Painel" class="token-info__visual-panel">
+                  <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/kody-painel-216.webp" alt="Kody Painel" class="token-info__visual-panel" width="216" height="216">
                   <span class="token-info__panel-swap">
                     <span class="token-info__panel-slot token-info__panel-slot--a"></span>
                     <span class="token-info__panel-slot token-info__panel-slot--b"></span>
@@ -462,7 +462,7 @@
           </div>
           <div class="builders-cta__body">
             <div class="builders-cta__art">
-              <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/kody-rocket.webp" alt="Kody Rocket" class="builders-cta__img">
+              <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/kody-rocket-496.webp" alt="Kody Rocket" class="builders-cta__img" width="496" height="496">
             </div>
 
             <div class="builders-cta__content">

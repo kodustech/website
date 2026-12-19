@@ -494,10 +494,10 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
 
           <!-- Castle (Layer 1 - Background) -->
-          <img src="/wp-content/themes/kodus-child/assets/img/castle.webp" alt="Castle" style="width: 280px; height: auto; image-rendering: pixelated; position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%); z-index: 1; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.6));">
+          <img src="/wp-content/themes/kodus-child/assets/img/opt/castle-560.webp" alt="Castle" style="width: 280px; height: auto; image-rendering: pixelated; position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%); z-index: 1; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.6));">
           
           <!-- Kody Guard (Layer 2 - Foreground) -->
-          <img src="/wp-content/themes/kodus-child/assets/img/kody-guard.webp" alt="Kody Guard" style="width: 130px; height: auto; image-rendering: pixelated; position: absolute; z-index: 2; bottom: 20px; left: 50%; transform: translateX(-50%); filter: drop-shadow(0 5px 15px rgba(0,0,0,0.8));">
+          <img src="/wp-content/themes/kodus-child/assets/img/opt/kody-guard-260.webp" alt="Kody Guard" style="width: 130px; height: auto; image-rendering: pixelated; position: absolute; z-index: 2; bottom: 20px; left: 50%; transform: translateX(-50%); filter: drop-shadow(0 5px 15px rgba(0,0,0,0.8));">
         </div>
       `
     }

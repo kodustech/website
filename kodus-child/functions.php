@@ -8,6 +8,7 @@ require_once get_stylesheet_directory() . '/inc/llms-txt.php';
 require_once get_stylesheet_directory() . '/inc/robots-policy.php';
 require_once get_stylesheet_directory() . '/inc/schema.php';
 require_once get_stylesheet_directory() . '/inc/security-headers.php';
+require_once get_stylesheet_directory() . '/inc/performance.php';
 
 // Ensure WP outputs <title> in head.
 add_action('after_setup_theme', function () {
@@ -417,6 +418,25 @@ function kodus_get_trusted_logo_items() {
     ];
 }
 
+/**
+ * Right-sized copy of a theme image (assets/img/opt/<name>-<width>.webp, built
+ * by tools/images/optimize.py), or the original path when none exists.
+ */
+function kodus_optimized_image($file) {
+    static $index = null;
+    if ($index === null) {
+        $index = [];
+        $dir = get_stylesheet_directory() . '/assets/img/opt/';
+        foreach (array_merge(glob($dir . '*.webp') ?: [], glob($dir . '*/*.webp') ?: []) as $path) {
+            $rel = substr($path, strlen($dir));
+            $key = preg_replace('/-\d+\.webp$/', '', $rel);
+            $index[$key] = 'opt/' . $rel;
+        }
+    }
+    $key = preg_replace('/\.(webp|png|jpe?g)$/i', '', $file);
+    return isset($index[$key]) ? $index[$key] : $file;
+}
+
 function kodus_render_trusted_logo_carousel() {
     $base_uri = trailingslashit(get_stylesheet_directory_uri()) . 'assets/img/';
     $logos = kodus_get_trusted_logo_items();
@@ -432,6 +452,9 @@ function kodus_render_trusted_logo_carousel() {
             if (!file_exists(get_stylesheet_directory() . '/assets/img/' . $logo['file'])) {
                 continue;
             }
+            // Logos render 34-48px tall; serve the 96px-tall copy from
+            // assets/img/opt/ (tools/images/optimize.py) when there is one.
+            $logo['file'] = kodus_optimized_image($logo['file']);
             $classes = 'logo-carousel__img';
             if (!empty($logo['class'])) {
                 $classes .= ' ' . $logo['class'];
@@ -584,7 +607,7 @@ function kodus_enqueue_retro_assets() {
         get_stylesheet_directory_uri() . '/assets/js/kodus-retro.js',
         [],
         filemtime(get_stylesheet_directory() . '/assets/js/kodus-retro.js'),
-        true
+        ['in_footer' => true, 'strategy' => 'defer']
     );
 
     // Keep the evidence cards unobstructed on the open source page.
@@ -594,46 +617,13 @@ function kodus_enqueue_retro_assets() {
             get_stylesheet_directory_uri() . '/assets/js/kodus-terminal.js',
             [],
             filemtime(get_stylesheet_directory() . '/assets/js/kodus-terminal.js'),
-            true
+            ['in_footer' => true, 'strategy' => 'defer']
         );
     }
 
-    // Google Fonts
-    wp_enqueue_style(
-        'kodus-fonts',
-        'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;600;700&display=swap',
-        [],
-        null
-    );
-
-    // Kodus Pixel, the display face (drawn in-house, tools/kodus-pixel/).
-    wp_enqueue_style(
-        'kodus-font-pixel',
-        get_stylesheet_directory_uri() . '/assets/css/kodus-font-pixel.css',
-        ['kodus-fonts'],
-        filemtime(get_stylesheet_directory() . '/assets/css/kodus-font-pixel.css')
-    );
-    // The H1 on every retro page is set in Kodus Pixel: fetch it early so the headline doesn't swap late.
-    add_action('wp_head', function () {
-        printf('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
-            esc_url(get_stylesheet_directory_uri() . '/assets/fonts/KodusPixel-Regular.woff2'));
-    }, 2);
-}
-
-// ═══════════════════════════════════════════════════════════════
-// 4. PRECONNECT GOOGLE FONTS
-// ═══════════════════════════════════════════════════════════════
-add_action('wp_head', 'kodus_preconnect_fonts', 1);
-function kodus_preconnect_fonts() {
-    if (kodus_is_retro_page()) {
-        echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n";
-        echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
-        // High-priority preload of the Google Fonts stylesheet so the
-        // @font-face declarations arrive before render-blocking parsing
-        // of the body. Lighthouse 11/mai showed LCP waiting on hero
-        // font (Inter / JetBrains Mono) on homepage and pricing.
-        echo '<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" crossorigin>' . "\n";
-    }
+    // Fonts (Inter, JetBrains Mono, Kodus Pixel) are self-hosted: @font-face
+    // is inlined in <head> and the above-the-fold files are preloaded, see
+    // kodus_output_fonts() in inc/performance.php.
 }
 
 add_action('wp_head', 'kodus_preload_404_image', 2);
@@ -670,7 +660,22 @@ function kodus_preload_featured_image() {
     }
     $srcset = wp_get_attachment_image_srcset($thumb_id, 'large');
     $sizes  = wp_get_attachment_image_sizes($thumb_id, 'large');
+    if (is_singular('post')) {
+        $sizes = kodus_featured_image_sizes();
+    }
+    $type = '';
+    // Imagify serves a <picture> with a .webp <source> when one exists next
+    // to the original; preload that one, or the browser fetches the PNG/JPG
+    // for the preload and then the WebP for the <picture>.
+    $webp = kodus_imagify_webp_variant($url, $srcset);
+    if ($webp) {
+        list($url, $srcset) = $webp;
+        $type = 'image/webp';
+    }
     $tag = '<link rel="preload" as="image" fetchpriority="high" href="' . esc_url($url) . '"';
+    if ($type) {
+        $tag .= ' type="' . $type . '"';
+    }
     if ($srcset) {
         $tag .= ' imagesrcset="' . esc_attr($srcset) . '"';
     }
@@ -679,6 +684,50 @@ function kodus_preload_featured_image() {
     }
     $tag .= '>';
     echo $tag . "\n";
+}
+
+/**
+ * Rendered width of the blog post featured image: full width minus the 16px
+ * gutters on phones, 752px column from there up (.wrapper-content__inner).
+ */
+function kodus_featured_image_sizes() {
+    return '(max-width: 784px) calc(100vw - 32px), 752px';
+}
+
+/**
+ * Map an attachment URL + srcset to Imagify's WebP copies (file.ext.webp),
+ * only when every copy exists on disk. Returns [url, srcset] or null.
+ */
+function kodus_imagify_webp_variant($url, $srcset) {
+    $uploads = wp_get_upload_dir();
+    $baseurl = $uploads['baseurl'];
+    $basedir = $uploads['basedir'];
+    $to_webp = function ($u) use ($baseurl, $basedir) {
+        if (strpos($u, $baseurl) !== 0 || preg_match('/\.webp$/i', $u)) {
+            return null;
+        }
+        $file = $basedir . substr($u, strlen($baseurl));
+        return is_readable($file . '.webp') ? $u . '.webp' : null;
+    };
+    $webp_url = $to_webp($url);
+    if (!$webp_url) {
+        return null;
+    }
+    $webp_srcset = '';
+    if ($srcset) {
+        $parts = [];
+        foreach (explode(',', $srcset) as $candidate) {
+            $candidate = trim($candidate);
+            $bits = preg_split('/\s+/', $candidate, 2);
+            $w = $to_webp($bits[0]);
+            if (!$w) {
+                return null;
+            }
+            $parts[] = $w . (isset($bits[1]) ? ' ' . $bits[1] : '');
+        }
+        $webp_srcset = implode(', ', $parts);
+    }
+    return [$webp_url, $webp_srcset];
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -779,6 +828,11 @@ function kodus_force_page_template($template) {
 // ═══════════════════════════════════════════════════════════════
 add_action('wp_head', 'kodus_meta_pixel');
 function kodus_meta_pixel() {
+    // Retro pages get the same base code from the delayed tag loader
+    // (kodus_third_party_loader_script(), injected by kodus_add_lazy_loading).
+    if (kodus_is_retro_page()) {
+        return;
+    }
     ?>
 <!-- Meta Pixel Code -->
 <script>
@@ -817,8 +871,6 @@ function kodus_start_lazy_buffer() {
 }
 
 function kodus_add_lazy_loading($html) {
-    $had_gtm = stripos($html, 'GTM-KN2J57G') !== false;
-
     // Skip images that already have loading attribute or are preloaded
     $html = preg_replace(
         '/<img(?![^>]*loading=)(?![^>]*rel="preload")([^>]*)(src=)/i',
@@ -867,11 +919,39 @@ function kodus_add_lazy_loading($html) {
         $html
     );
 
-    $html = preg_replace(
-        '/<script[^>]*>.*?googletagmanager\.com\/gtm\.js\?id=GTM-[^<]*<\/script>/is',
-        '',
+    // Inline scripts to drop (each match is checked on its own, so a failed
+    // regex can never eat neighbouring markup):
+    // - any other inline GTM bootstrap: Elementor custom code "Google Tag
+    //   Manager (head)", Site Kit's snippet (its comments are translated, so
+    //   matching on them missed the pt-BR pages). The single delayed loader
+    //   injected below replaces all of them.
+    // - Elementor custom code written for the old Elementor header: a jQuery
+    //   hamburger handler (jQuery is not loaded on retro pages, so it only
+    //   threw "jQuery is not defined") and a GitHub stars XHR that fills
+    //   .github_star-stargazers elements retro pages don't have (the retro nav
+    //   gets its count from kodusData.ghStars).
+    $has_jquery = stripos($html, '/jquery.min.js') !== false || stripos($html, '/jquery.js') !== false;
+    $has_gh_widget = stripos($html, 'class="github_star-stargazers') !== false;
+    $stripped = preg_replace_callback(
+        '/<script\b(?![^>]*\bsrc=)[^>]*>(.*?)<\/script>/is',
+        function ($m) use ($has_jquery, $has_gh_widget) {
+            $code = $m[1];
+            if (stripos($code, 'googletagmanager.com/gtm.js') !== false) {
+                return '';
+            }
+            if (!$has_jquery && preg_match('/^\s*jQuery\(document\)\.ready\(function\s*\(\$\)\s*\{\s*\$\(\'#hamburger-menu\'\)/', $code)) {
+                return '';
+            }
+            if (!$has_gh_widget && strpos($code, 'api.github.com/repos/kodustech/kodus-ai') !== false && strpos($code, '.github_star-stargazers') !== false) {
+                return '';
+            }
+            return $m[0];
+        },
         $html
     );
+    if (is_string($stripped)) {
+        $html = $stripped;
+    }
 
     // Remove GTM noscript iframe variants.
     $html = preg_replace(
@@ -920,12 +1000,32 @@ function kodus_add_lazy_loading($html) {
         $html
     );
 
-    // Re-inject GTM with short delay plus interaction fallback.
-    // This keeps performance protection while preserving page view tracking.
-    if ($had_gtm) {
-        $delayed_gtm_loader = "<script>(function(){window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};var gtmLoaded=false;var timeoutId=null;var interactionEvents=['click','keydown','scroll','touchstart'];function removeListeners(){interactionEvents.forEach(function(evt){window.removeEventListener(evt,loadGTM,{capture:false});});}function loadGTM(){if(gtmLoaded){return;}gtmLoaded=true;if(timeoutId){clearTimeout(timeoutId);}removeListeners();window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-KN2J57G';document.head.appendChild(s);}interactionEvents.forEach(function(evt){window.addEventListener(evt,loadGTM,{once:true,passive:true});});if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){timeoutId=setTimeout(loadGTM,800);},{once:true});}else{timeoutId=setTimeout(loadGTM,800);}})();</script>";
-        $html = preg_replace('/<\/head>/i', $delayed_gtm_loader . "\n</head>", $html, 1);
+    // GTM (and everything it loads) + Meta Pixel: one loader that starts on
+    // first interaction or when the page goes idle. See inc/performance.php.
+    // Every retro page gets it: GTM is site-wide, and the pixel base code used
+    // to be printed on every page by kodus_meta_pixel().
+    $html = preg_replace('/<\/head>/i', kodus_third_party_loader_script() . "\n</head>", $html, 1);
+
+    // cal.com embed (Elementor custom code "cal_integration.js") downloads
+    // embed.js on every page view. Swap it for the on-intent loader, unless
+    // the page ships its own Cal loader (those pages may render inline
+    // embeds and need the library right away).
+    if (substr_count($html, 'cal.com/embed') === 1) {
+        $swapped = preg_replace(
+            '/<script\b[^>]*>\s*\/\/ cal\.com integration.*?<\/script>/is',
+            kodus_lazy_cal_script(),
+            $html,
+            1
+        );
+        if (is_string($swapped)) {
+            $html = $swapped;
+        }
     }
+
+    // Mega Menu falls back to printing its whole stylesheet inline (~44 KB)
+    // when its generated CSS file is missing. Retro pages never render a
+    // Mega Menu (its stylesheet handle is dequeued above for the same reason).
+    $html = preg_replace('/<style class="megamenu-css">.*?<\/style>\s*/is', '', $html, 1) ?? $html;
 
     if (kodus_is_english_product_page()) {
         $current_url = esc_url(kodus_get_current_page_permalink());
@@ -1129,11 +1229,22 @@ function kodus_prioritize_featured_image($attr, $attachment, $size) {
     }
     $attr['loading'] = 'eager';
     $attr['fetchpriority'] = 'high';
+    if (is_singular('post')) {
+        $attr['sizes'] = kodus_featured_image_sizes();
+    }
     if (isset($attr['decoding']) && $attr['decoding'] === 'async') {
         $attr['decoding'] = 'sync';
     }
     return $attr;
 }
+
+// Imagify wraps images in <picture> for WebP and copies every <img>
+// attribute onto it, including loading / fetchpriority / decoding, which
+// browsers ignore on <picture>. Leave them on the <img> only.
+add_filter('imagify_picture_attributes', function ($attributes) {
+    unset($attributes['loading'], $attributes['fetchpriority'], $attributes['decoding']);
+    return $attributes;
+});
 
 // ═══════════════════════════════════════════════════════════════
 // 9b3. INLINE CRITICAL CSS + ASYNC kodus-retro.css (LCP fix)
@@ -1161,6 +1272,8 @@ function kodus_get_critical_css_name() {
         if ($slug === 'ai-code-review-tools') {
             return 'ai-code-review-tools';
         }
+        // Every other blog post shares one above-the-fold layout.
+        return 'post';
     }
     return null;
 }
@@ -1185,18 +1298,25 @@ function kodus_inline_critical_css() {
 
 add_filter('style_loader_tag', 'kodus_async_retro_css', 10, 4);
 function kodus_async_retro_css($html, $handle, $href, $media) {
-    if ($handle !== 'kodus-retro') {
+    // Page stylesheets covered by the inlined critical CSS. Each <link> keeps
+    // its place in <head>, so the cascade order is unchanged.
+    if (!in_array($handle, ['kodus-retro', 'kodus-pricing-calculator'], true)) {
         return $html;
     }
     if (kodus_get_critical_css_name() === null) {
         // No critical CSS for this page; keep sync load to avoid FOUC.
         return $html;
     }
+    // media="print" + onload swap rather than rel=preload: a preload asks for
+    // the stylesheet at the highest priority, where it competes with the
+    // fonts and the LCP for bandwidth even though nothing above the fold
+    // needs it (the critical CSS already covers that).
     $url = esc_url($href);
     return sprintf(
-        '<link rel="preload" as="style" href="%1$s" onload="this.onload=null;this.rel=\'stylesheet\'">' . "\n" .
+        '<link rel="stylesheet" id="%2$s-css" href="%1$s" media="print" onload="this.media=\'all\';this.onload=null">' . "\n" .
         '<noscript><link rel="stylesheet" href="%1$s"></noscript>' . "\n",
-        $url
+        $url,
+        esc_attr($handle)
     );
 }
 
@@ -1408,19 +1528,14 @@ function kodus_enqueue_toc_assets() {
     $dir = get_stylesheet_directory();
     $uri = get_stylesheet_directory_uri();
 
-    wp_enqueue_style(
-        'kodus-toc',
-        $uri . '/assets/css/kodus-toc.css',
-        ['kodus-retro'],
-        filemtime($dir . '/assets/css/kodus-toc.css')
-    );
+    // kodus-toc.css is inlined in <head> (kodus_output_inlined_styles()).
 
     wp_enqueue_script(
         'kodus-toc',
         $uri . '/assets/js/kodus-toc.js',
         [],
         filemtime($dir . '/assets/js/kodus-toc.js'),
-        true
+        ['in_footer' => true, 'strategy' => 'defer']
     );
 
     $lang = function_exists('pll_current_language') ? pll_current_language() : 'pt';
