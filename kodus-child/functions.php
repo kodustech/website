@@ -1307,11 +1307,16 @@ function kodus_async_retro_css($html, $handle, $href, $media) {
         // No critical CSS for this page; keep sync load to avoid FOUC.
         return $html;
     }
+    // media="print" + onload swap rather than rel=preload: a preload asks for
+    // the stylesheet at the highest priority, where it competes with the
+    // fonts and the LCP for bandwidth even though nothing above the fold
+    // needs it (the critical CSS already covers that).
     $url = esc_url($href);
     return sprintf(
-        '<link rel="preload" as="style" href="%1$s" onload="this.onload=null;this.rel=\'stylesheet\'">' . "\n" .
+        '<link rel="stylesheet" id="%2$s-css" href="%1$s" media="print" onload="this.media=\'all\';this.onload=null">' . "\n" .
         '<noscript><link rel="stylesheet" href="%1$s"></noscript>' . "\n",
-        $url
+        $url,
+        esc_attr($handle)
     );
 }
 

@@ -65,7 +65,7 @@
   <header class="header" id="header">
     <nav class="nav container">
       <a href="<?php echo home_url(); ?>" class="nav__logo">
-        <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/kodus_dark-162.webp" srcset="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/kodus_dark-162.webp 2x, <?php echo get_stylesheet_directory_uri(); ?>/assets/img/kodus_dark.webp 3x" alt="Kodus" class="nav__logo-img" loading="eager">
+        <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/kodus_dark-162.webp" srcset="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/kodus_dark-162.webp 2x, <?php echo get_stylesheet_directory_uri(); ?>/assets/img/kodus_dark.webp 3x" alt="Kodus" class="nav__logo-img" loading="eager" width="81" height="28">
       </a>
 
       <ul class="nav__links" id="navLinks">

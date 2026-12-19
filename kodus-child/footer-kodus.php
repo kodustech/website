@@ -9,7 +9,7 @@
     <div class="container footer__container">
       <div class="footer__brand">
         <a href="<?php echo home_url(); ?>" class="nav__logo">
-          <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/kodus_dark-162.webp" srcset="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/kodus_dark-162.webp 2x, <?php echo get_stylesheet_directory_uri(); ?>/assets/img/kodus_dark.webp 3x" alt="Kodus" class="nav__logo-img">
+          <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/kodus_dark-162.webp" srcset="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/opt/kodus_dark-162.webp 2x, <?php echo get_stylesheet_directory_uri(); ?>/assets/img/kodus_dark.webp 3x" alt="Kodus" class="nav__logo-img" width="81" height="28">
         </a>
         <p class="footer__tagline">The Open Source Alternative to CodeRabbit</p>
       </div>
