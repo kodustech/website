@@ -312,14 +312,14 @@
   <section class="soc__hero">
     <div class="container">
       <span class="soc__hero-tag"><i></i> State of AI Code Review 2026 &middot; Kodus Research</span>
-      <h1 class="soc__hero-title">AI writes <span class="highlight">1.6&times; more bugs</span> than humans.</h1>
-      <p class="soc__hero-lede">Per pull request, AI-authored code draws 1.6&times; more review findings &mdash; and breaks <strong>2.1&times; more of the team's own rules</strong>.</p>
+      <h1 class="soc__hero-title">AI writes <span class="highlight">1.3&times; more bugs</span> than humans.</h1>
+      <p class="soc__hero-lede">Per pull request, AI-authored code draws 1.3&times; more review findings, and breaks <strong>1.75&times; more of the team's own rules</strong>.</p>
 
       <div class="soc__hero-ctas">
         <a href="#toc" class="btn btn--primary">Read the findings</a>
         <a href="<?php echo esc_url(home_url('/pricing/')); ?>" class="btn btn--outline-light">Try Kodus</a>
       </div>
-      <p class="soc__hero-meta">Across 22,743 AI PRs &middot; measured from the diff, not benchmarks</p>
+      <p class="soc__hero-meta">Across 229,700 AI PRs &middot; measured from the diff, not benchmarks</p>
     </div>
   </section>
 
@@ -346,7 +346,7 @@
   <header class="soc__open" id="s1"><div class="container"><div class="soc__open-grid">
     <span class="soc__open-num">01</span>
     <div class="soc__open-lead"><h2 class="soc__open-h">Implementation</h2><p class="soc__open-q">What happens to a delivered suggestion.</p></div>
-    <div class="soc__open-stat"><b>33%</b><span>became code</span></div>
+    <div class="soc__open-stat"><b>46%</b><span>became code</span></div>
   </div></div></header>
   <section class="soc__section">
     <div class="container">
@@ -354,30 +354,30 @@
 
         <figure class="soc__chart soc__chart--span2">
           <div class="soc__chart-head"><span class="soc__chart-num">1.1</span><h3 class="soc__chart-h">Implementation rate over time</h3></div>
-          <p class="soc__chart-take">The 33% is a blended average &mdash; it has <strong>nearly doubled</strong>: 25% &rarr; 48% in eight months.</p>
+          <p class="soc__chart-take">From <strong>30%</strong> in January to <strong>54%</strong> in July. It stayed between 42% and 48% as monthly volume grew ninefold.</p>
           <div class="soc__chart-body"><div id="ch-trend" class="soc__apex"></div></div>
-          <figcaption class="soc__chart-foot">"Any implementation" by PR-created month &middot; recent months are right-censored (biased low) &middot; June partial, excluded</figcaption>
+          <figcaption class="soc__chart-foot">"Any implementation" by PR-created month &middot; December runs through the 21st and is right-censored (biased low)</figcaption>
         </figure>
 
         <figure class="soc__chart">
           <div class="soc__chart-head"><span class="soc__chart-num">1.2</span><h3 class="soc__chart-h">Outcome of every suggestion</h3></div>
-          <p class="soc__chart-take">Across the full window, <strong>1 in 3</strong> becomes code.</p>
+          <p class="soc__chart-take">Across 2026, <strong>almost half</strong> becomes code.</p>
           <div class="soc__chart-body"><div id="ch-outcome" class="soc__apex"></div></div>
-          <figcaption class="soc__chart-foot">n = 180,739</figcaption>
+          <figcaption class="soc__chart-foot">n = 599,402</figcaption>
         </figure>
 
         <figure class="soc__chart">
           <div class="soc__chart-head"><span class="soc__chart-num">1.3</span><h3 class="soc__chart-h">By finding class</h3></div>
-          <p class="soc__chart-take">Type barely moves the rate &mdash; a <strong>7-point spread</strong>.</p>
+          <p class="soc__chart-take">Bugs land most, custom rules least: a <strong>10-point spread</strong>.</p>
           <div class="soc__chart-body">
             <div class="soc__tablewrap">
               <table class="soc__table">
                 <thead><tr><th>Class</th><th class="num">Delivered</th><th class="num">Impl/adapt</th></tr></thead>
                 <tbody>
-                  <tr><td class="lead">Performance</td><td class="num">4,713</td><td class="num"><span class="hi">38.2%</span></td></tr>
-                  <tr><td class="lead">Bugs</td><td class="num">100,014</td><td class="num"><span class="hi">34.5%</span></td></tr>
-                  <tr><td class="lead">Custom rules</td><td class="num">68,603</td><td class="num"><span class="hi">31.3%</span></td></tr>
-                  <tr><td class="lead">Security</td><td class="num">7,409</td><td class="num"><span class="hi">31.2%</span></td></tr>
+                  <tr><td class="lead">Bugs</td><td class="num">308,796</td><td class="num"><span class="hi">50.5%</span></td></tr>
+                  <tr><td class="lead">Performance</td><td class="num">32,374</td><td class="num"><span class="hi">48.0%</span></td></tr>
+                  <tr><td class="lead">Security</td><td class="num">27,130</td><td class="num"><span class="hi">46.0%</span></td></tr>
+                  <tr><td class="lead">Custom rules</td><td class="num">231,102</td><td class="num"><span class="hi">40.8%</span></td></tr>
                 </tbody>
               </table>
             </div>
@@ -386,14 +386,14 @@
 
         <figure class="soc__chart soc__chart--span2">
           <div class="soc__chart-head"><span class="soc__chart-num">1.4</span><h3 class="soc__chart-h">By language</h3></div>
-          <p class="soc__chart-take">The language sets the ceiling: Rust <strong>60%</strong>, TypeScript <strong>34%</strong>.</p>
+          <p class="soc__chart-take">Elixir and Swift land at <strong>57%</strong>, Java and C# at <strong>31%</strong>.</p>
           <div class="soc__chart-body"><div id="ch-lang" class="soc__apex"></div></div>
           <figcaption class="soc__chart-foot">≥ 200 suggestions, ≥ 5 orgs &middot; scaled to leader</figcaption>
         </figure>
 
         <figure class="soc__chart">
           <div class="soc__chart-head"><span class="soc__chart-num">1.5</span><h3 class="soc__chart-h">By severity</h3></div>
-          <p class="soc__chart-take">It runs backwards &mdash; <strong>critical</strong> is fixed least.</p>
+          <p class="soc__chart-take">It runs backwards: <strong>critical</strong> is fixed least.</p>
           <div class="soc__chart-body"><div id="ch-sev" class="soc__apex"></div></div>
         </figure>
 
@@ -404,7 +404,7 @@
         </figure>
 
       </div>
-      <div class="soc__bottomline"><span class="soc__bottomline-label">Bottom line</span><p class="soc__bottomline-text">What becomes code depends more on context &mdash; language and PR size &mdash; than on what the finding is. And the rate isn't static: it nearly doubled in eight months.</p></div>
+      <div class="soc__bottomline"><span class="soc__bottomline-label">Bottom line</span><p class="soc__bottomline-text">Nearly half of Kody&#39;s suggestions are implemented. The rate varies by 27 percentage points across programming languages and just 10 across finding categories.</p></div>
     </div>
   </section>
 
@@ -412,7 +412,7 @@
   <header class="soc__open" id="s2"><div class="container"><div class="soc__open-grid">
     <span class="soc__open-num">02</span>
     <div class="soc__open-lead"><h2 class="soc__open-h">Bugs</h2><p class="soc__open-q">The ten classes Kody catches most.</p></div>
-    <div class="soc__open-stat"><b>34.5%</b><span>of bugs fixed</span></div>
+    <div class="soc__open-stat"><b>50.5%</b><span>of bugs fixed</span></div>
   </div></div></header>
   <section class="soc__section soc__section--tinted">
     <div class="container">
@@ -423,23 +423,23 @@
             <table class="soc__table">
               <thead><tr><th class="num">#</th><th>Class</th><th>Severity</th><th>What it is</th></tr></thead>
               <tbody>
-                <tr><td class="num">01</td><td class="lead">Null access on optional fields</td><td><span class="sev sev--high">high</span></td><td>A nested field that may not exist &mdash; often a column added in a migration older records still have null.</td></tr>
-                <tr><td class="num">02</td><td class="lead">Race conditions</td><td><span class="sev sev--critical">critical</span></td><td>Two requests for the same resource arrive at once and both think they're first.</td></tr>
-                <tr><td class="num">03</td><td class="lead">Schema drift, create vs update</td><td><span class="sev sev--high">high</span></td><td>Two validators describe the same record but disagree on what's required.</td></tr>
-                <tr><td class="num">04</td><td class="lead">Critical logic commented out</td><td><span class="sev sev--critical">critical</span></td><td>A worker, cron, or middleware disabled during a refactor that never came back.</td></tr>
-                <tr><td class="num">05</td><td class="lead">Async / await abuse</td><td><span class="sev sev--high">high</span></td><td>Async called from sync, transactions committed twice, or blocking IO in an async function.</td></tr>
-                <tr><td class="num">06</td><td class="lead">Inverted boolean / off-by-one</td><td><span class="sev sev--high">high</span></td><td>A condition that evaluates the opposite of what was meant, common after an operator flip.</td></tr>
-                <tr><td class="num">07</td><td class="lead">Hardcoded where dynamic required</td><td><span class="sev sev--medium">medium</span></td><td>A session ID, model name, or environment value committed as a string literal.</td></tr>
-                <tr><td class="num">08</td><td class="lead">Downstream breakage from schema change</td><td><span class="sev sev--high">high</span></td><td>Dropping a column or renaming a field while other code still expects the old shape.</td></tr>
-                <tr><td class="num">09</td><td class="lead">Resource leaks</td><td><span class="sev sev--medium">medium</span></td><td>Memory, file handles, timers, or listeners allocated and never released.</td></tr>
-                <tr><td class="num">10</td><td class="lead">Database edge cases</td><td><span class="sev sev--medium">medium</span></td><td>Queries that assume well-formed data: no duplicates, never empty, fits one row.</td></tr>
+                <tr><td class="num">01</td><td class="lead">Null or undefined access</td><td><span class="sev sev--high">high</span></td><td>A value that may be missing gets read as if it is always there: an unchecked API field, an empty list, a prop that has not loaded yet.</td></tr>
+                <tr><td class="num">02</td><td class="lead">Unhandled or swallowed errors</td><td><span class="sev sev--high">high</span></td><td>An exception nobody catches, or a catch block that hides the failure and lets the caller report success.</td></tr>
+                <tr><td class="num">03</td><td class="lead">Missing or wrong validation</td><td><span class="sev sev--high">high</span></td><td>A schema that skips fields or accepts values the rest of the code cannot handle.</td></tr>
+                <tr><td class="num">04</td><td class="lead">Async and transaction misuse</td><td><span class="sev sev--high">high</span></td><td>A promise that is never awaited, work done outside the transaction it belongs to, or a side effect that rolls the transaction back.</td></tr>
+                <tr><td class="num">05</td><td class="lead">Stale state</td><td><span class="sev sev--high">high</span></td><td>A UI or cache that keeps an old value after the data changed: a loading flag never reset, an error never cleared.</td></tr>
+                <tr><td class="num">06</td><td class="lead">Duplicates and idempotency</td><td><span class="sev sev--high">high</span></td><td>A retry or resumed job that writes the same row twice, or a dedupe key that merges records that are different.</td></tr>
+                <tr><td class="num">07</td><td class="lead">Race conditions</td><td><span class="sev sev--high">high</span></td><td>Two requests or processes act on the same resource at once and both think they are first.</td></tr>
+                <tr><td class="num">08</td><td class="lead">Data overwritten or lost</td><td><span class="sev sev--high">high</span></td><td>A merge, update or migration that silently replaces values that were already there.</td></tr>
+                <tr><td class="num">09</td><td class="lead">Breaking contract changes</td><td><span class="sev sev--high">high</span></td><td>A renamed field or changed default that callers outside the PR still depend on.</td></tr>
+                <tr><td class="num">10</td><td class="lead">Hardcoded values and config drift</td><td><span class="sev sev--high">high</span></td><td>A URL, key or limit written as a literal, or an environment variable that one environment never sets.</td></tr>
               </tbody>
             </table>
           </div>
         </div>
-        <figcaption class="soc__chart-foot">n = 100,014 across 497 orgs &middot; 34.5% fixed</figcaption>
+        <figcaption class="soc__chart-foot">n = 308,796 across 1,198 orgs &middot; 50.5% fixed &middot; classes from keyword rules over every finding&#39;s summary; one finding can fall in more than one class</figcaption>
       </figure>
-      <div class="soc__bottomline"><span class="soc__bottomline-label">Bottom line</span><p class="soc__bottomline-text">The same ten classes recur everywhere &mdash; and about a third get fixed. Catching bugs is pattern-matching, not detective work.</p></div>
+      <div class="soc__bottomline"><span class="soc__bottomline-label">Bottom line</span><p class="soc__bottomline-text">Null access tops the list of bugs, followed by unhandled errors and validation failures. Four of the ten most common bug classes involve state, asynchronous operations, or concurrency issues.</p></div>
     </div>
   </section>
 
@@ -447,37 +447,37 @@
   <header class="soc__open" id="s3"><div class="container"><div class="soc__open-grid">
     <span class="soc__open-num">03</span>
     <div class="soc__open-lead"><h2 class="soc__open-h">Vulnerabilities</h2><p class="soc__open-q">The security landscape, by frequency.</p></div>
-    <div class="soc__open-stat"><b>#1</b><span>SQL injection</span></div>
+    <div class="soc__open-stat"><b>#1</b><span>Missing auth</span></div>
   </div></div></header>
   <section class="soc__section">
     <div class="container">
       <figure class="soc__chart">
         <div class="soc__chart-head"><span class="soc__chart-num">3.1</span><h3 class="soc__chart-h">Top 12 vulnerability classes</h3></div>
-        <p class="soc__chart-take">SQL injection still <strong>#1</strong>; prompt injection is new in 2026.</p>
+        <p class="soc__chart-take">Missing authorization is <strong>#1</strong>; SQL injection is fifth.</p>
         <div class="soc__chart-body">
           <div class="soc__tablewrap">
             <table class="soc__table">
               <thead><tr><th class="num">#</th><th>Class</th><th>Severity</th><th>What it is</th></tr></thead>
               <tbody>
-                <tr><td class="num">01</td><td class="lead">SQL injection</td><td><span class="sev sev--critical">critical</span></td><td>Still the most common. User input concatenated straight into SQL strings.</td></tr>
-                <tr><td class="num">02</td><td class="lead">Path traversal</td><td><span class="sev sev--critical">critical</span></td><td>Unsanitized URL parameters used to construct file paths.</td></tr>
-                <tr><td class="num">03</td><td class="lead">Missing authorization</td><td><span class="sev sev--critical">critical</span></td><td>Endpoints that lost their auth dependency during a refactor.</td></tr>
-                <tr><td class="num">04</td><td class="lead">XSS via unescaped attributes</td><td><span class="sev sev--high">high</span></td><td>User-controlled values written into HTML attributes without escaping.</td></tr>
-                <tr><td class="num">05</td><td class="lead">SSRF</td><td><span class="sev sev--high">high</span></td><td>URL parameters fed straight into outbound HTTP requests.</td></tr>
-                <tr><td class="num">06</td><td class="lead">Hardcoded secrets in source</td><td><span class="sev sev--critical">critical</span></td><td>Tokens, API keys, and credentials committed alongside code.</td></tr>
-                <tr><td class="num">07</td><td class="lead">Open redirect</td><td><span class="sev sev--medium">medium</span></td><td>Redirect helpers that block obvious schemes but miss protocol-relative URLs.</td></tr>
-                <tr><td class="num">08</td><td class="lead">Sensitive data in logs</td><td><span class="sev sev--high">high</span></td><td>Raw error objects, internal IDs, or full payloads logged unsanitized.</td></tr>
-                <tr><td class="num">09</td><td class="lead">Prompt injection <span class="tag-new">new</span></td><td><span class="sev sev--critical">critical</span></td><td>System prompts that concatenate user-controlled strings without delimiters.</td></tr>
-                <tr><td class="num">10</td><td class="lead">Default credentials</td><td><span class="sev sev--high">high</span></td><td>Services deployed with well-known default username/password.</td></tr>
-                <tr><td class="num">11</td><td class="lead">Command injection</td><td><span class="sev sev--critical">critical</span></td><td>User input passed unsanitized into shell commands.</td></tr>
-                <tr><td class="num">12</td><td class="lead">PostMessage origin not validated</td><td><span class="sev sev--high">high</span></td><td>Window message listeners that process events from any origin.</td></tr>
+                <tr><td class="num">01</td><td class="lead">Missing authorization</td><td><span class="sev sev--critical">critical</span></td><td>An endpoint or mutation that never checks who is calling, or checks the login but not the role.</td></tr>
+                <tr><td class="num">02</td><td class="lead">Cross-tenant data access</td><td><span class="sev sev--critical">critical</span></td><td>A query or ID lookup that is not scoped to the caller&#39;s organization, so one customer can read or change another&#39;s data.</td></tr>
+                <tr><td class="num">03</td><td class="lead">XSS</td><td><span class="sev sev--high">high</span></td><td>User-controlled values written into HTML without escaping, often through innerHTML or an unescaped attribute.</td></tr>
+                <tr><td class="num">04</td><td class="lead">Missing rate limiting</td><td><span class="sev sev--high">high</span></td><td>Login, one-time code or paid API routes that accept unlimited attempts, open to brute force and cost abuse.</td></tr>
+                <tr><td class="num">05</td><td class="lead">SQL injection</td><td><span class="sev sev--critical">critical</span></td><td>User input concatenated straight into SQL strings.</td></tr>
+                <tr><td class="num">06</td><td class="lead">SSRF</td><td><span class="sev sev--critical">critical</span></td><td>URL parameters fed straight into outbound HTTP requests.</td></tr>
+                <tr><td class="num">07</td><td class="lead">Weak tokens and crypto</td><td><span class="sev sev--high">high</span></td><td>JWTs accepted without the right checks, or md5 and Math.random used where a secret is needed.</td></tr>
+                <tr><td class="num">08</td><td class="lead">Hardcoded secrets</td><td><span class="sev sev--critical">critical</span></td><td>Tokens, API keys and credentials committed alongside code or shipped in the client bundle.</td></tr>
+                <tr><td class="num">09</td><td class="lead">Path traversal</td><td><span class="sev sev--high">high</span></td><td>Unsanitized input used to build file paths.</td></tr>
+                <tr><td class="num">10</td><td class="lead">Sensitive data in logs</td><td><span class="sev sev--high">high</span></td><td>Tokens, passwords or personal data written to logs without redaction.</td></tr>
+                <tr><td class="num">11</td><td class="lead">CSRF</td><td><span class="sev sev--high">high</span></td><td>State-changing requests that trust a cookie session with no CSRF token or origin check.</td></tr>
+                <tr><td class="num">12</td><td class="lead">Command injection</td><td><span class="sev sev--critical">critical</span></td><td>User input passed unsanitized into shell commands.</td></tr>
               </tbody>
             </table>
           </div>
         </div>
-        <figcaption class="soc__chart-foot">n = 7,409 across 352 orgs &middot; 31.2% fixed</figcaption>
+        <figcaption class="soc__chart-foot">n = 27,130 across 823 orgs &middot; 46.0% fixed &middot; classes from keyword rules over every finding&#39;s summary; one finding can fall in more than one class</figcaption>
       </figure>
-      <div class="soc__bottomline"><span class="soc__bottomline-label">Bottom line</span><p class="soc__bottomline-text">The classics &mdash; SQL injection, leaked secrets &mdash; still dominate, but AI pushed a brand-new class into the top tier: prompt injection.</p></div>
+      <div class="soc__bottomline"><span class="soc__bottomline-label">Bottom line</span><p class="soc__bottomline-text">Authorization and cross-tenant data isolation failures top the list of vulnerabilities. Access control stands out as one of the main security challenges identified during code review.</p></div>
     </div>
   </section>
 
@@ -485,7 +485,7 @@
   <header class="soc__open" id="s4"><div class="container"><div class="soc__open-grid">
     <span class="soc__open-num">04</span>
     <div class="soc__open-lead"><h2 class="soc__open-h">Rules</h2><p class="soc__open-q">What teams codify &mdash; and how often it lands.</p></div>
-    <div class="soc__open-stat"><b>9,916</b><span>team rules</span></div>
+    <div class="soc__open-stat"><b>24,853</b><span>team rules</span></div>
   </div></div></header>
   <section class="soc__section soc__section--tinted">
     <div class="container">
@@ -498,46 +498,46 @@
               <table class="soc__table">
                 <thead><tr><th class="num">#</th><th>Rule</th><th class="num">Orgs</th></tr></thead>
                 <tbody>
-                  <tr><td class="num">1</td><td class="lead">Write a clear, scoped PR title</td><td class="num">55</td></tr>
-                  <tr><td class="num">2</td><td class="lead">Prohibit hardcoded secrets</td><td class="num">41</td></tr>
-                  <tr><td class="num">3</td><td class="lead">Always sanitize user inputs</td><td class="num">36</td></tr>
-                  <tr><td class="num">4</td><td class="lead">Prevent hardcoded secrets</td><td class="num">34</td></tr>
-                  <tr><td class="num">5</td><td class="lead">Avoid equality operators in loop termination</td><td class="num">30</td></tr>
-                  <tr><td class="num">6</td><td class="lead">Avoid using eval</td><td class="num">30</td></tr>
-                  <tr><td class="num">7</td><td class="lead">Enforce TypeScript strict mode</td><td class="num">30</td></tr>
-                  <tr><td class="num">8</td><td class="lead">Always validate JSON parsing</td><td class="num">28</td></tr>
-                  <tr><td class="num">9</td><td class="lead">Enforce strict TypeScript configuration</td><td class="num">28</td></tr>
-                  <tr><td class="num">10</td><td class="lead">Prevent SQL injection in queries</td><td class="num">26</td></tr>
+                  <tr><td class="num">1</td><td class="lead">Write a clear, scoped PR title</td><td class="num">65</td></tr>
+                  <tr><td class="num">2</td><td class="lead">Do not ignore exceptions</td><td class="num">42</td></tr>
+                  <tr><td class="num">3</td><td class="lead">Prohibit hardcoded secrets</td><td class="num">36</td></tr>
+                  <tr><td class="num">4</td><td class="lead">Prevent hardcoded secrets</td><td class="num">36</td></tr>
+                  <tr><td class="num">5</td><td class="lead">Enforce TypeScript strict mode</td><td class="num">34</td></tr>
+                  <tr><td class="num">6</td><td class="lead">Prefer specific types over any/unknown</td><td class="num">32</td></tr>
+                  <tr><td class="num">7</td><td class="lead">Avoid generic except: blocks</td><td class="num">31</td></tr>
+                  <tr><td class="num">8</td><td class="lead">Enable TypeScript strict mode</td><td class="num">29</td></tr>
+                  <tr><td class="num">9</td><td class="lead">Enforce strict TypeScript configuration</td><td class="num">26</td></tr>
+                  <tr><td class="num">10</td><td class="lead">Handle async operations with error handling</td><td class="num">26</td></tr>
                 </tbody>
               </table>
               <table class="soc__table">
                 <thead><tr><th class="num">#</th><th>Rule</th><th class="num">Orgs</th></tr></thead>
                 <tbody>
-                  <tr><td class="num">11</td><td class="lead">Avoid async operations in constructors</td><td class="num">25</td></tr>
-                  <tr><td class="num">12</td><td class="lead">Mark unchanged variables as const</td><td class="num">25</td></tr>
-                  <tr><td class="num">13</td><td class="lead">Ensure React list keys are stable</td><td class="num">24</td></tr>
-                  <tr><td class="num">14</td><td class="lead">Do not nest React components</td><td class="num">23</td></tr>
-                  <tr><td class="num">15</td><td class="lead">Enable TypeScript strict mode</td><td class="num">22</td></tr>
-                  <tr><td class="num">16</td><td class="lead">Do not export mutable variables</td><td class="num">21</td></tr>
-                  <tr><td class="num">17</td><td class="lead">Do not ignore exceptions</td><td class="num">21</td></tr>
-                  <tr><td class="num">18</td><td class="lead">Prevent SQL injection via concatenation</td><td class="num">21</td></tr>
-                  <tr><td class="num">19</td><td class="lead">React children not passed as props</td><td class="num">20</td></tr>
-                  <tr><td class="num">20</td><td class="lead">Avoid building commands from user input</td><td class="num">19</td></tr>
+                  <tr><td class="num">11</td><td class="lead">Avoid using anchor tags as buttons</td><td class="num">24</td></tr>
+                  <tr><td class="num">12</td><td class="lead">Always use with for managing resources</td><td class="num">24</td></tr>
+                  <tr><td class="num">13</td><td class="lead">Use appropriate tabindex values</td><td class="num">24</td></tr>
+                  <tr><td class="num">14</td><td class="lead">Ensure React list keys are stable</td><td class="num">23</td></tr>
+                  <tr><td class="num">15</td><td class="lead">Prevent SQL injection via concatenation</td><td class="num">22</td></tr>
+                  <tr><td class="num">16</td><td class="lead">Prevent open redirects in DOM updates</td><td class="num">22</td></tr>
+                  <tr><td class="num">17</td><td class="lead">Extract duplicated logic into functions</td><td class="num">22</td></tr>
+                  <tr><td class="num">18</td><td class="lead">Avoid equality operators in loop termination</td><td class="num">22</td></tr>
+                  <tr><td class="num">19</td><td class="lead">Right-size the PR or justify its size</td><td class="num">21</td></tr>
+                  <tr><td class="num">20</td><td class="lead">Avoid mixed concerns in one PR</td><td class="num">21</td></tr>
                 </tbody>
               </table>
             </div>
           </div>
-          <figcaption class="soc__chart-foot">Distinct orgs, not instances &middot; 9,916 rules by 717 orgs</figcaption>
+          <figcaption class="soc__chart-foot">Distinct orgs, not instances &middot; 24,853 active rules created in 2026 by 1,089 orgs</figcaption>
         </figure>
 
         <figure class="soc__chart">
           <div class="soc__chart-head"><span class="soc__chart-num">4.2</span><h3 class="soc__chart-h">Rules vs other signal</h3></div>
-          <p class="soc__chart-take">Custom rules land <strong>on par with bugs</strong>.</p>
+          <p class="soc__chart-take">Custom rules land <strong>10 points below bugs</strong>.</p>
           <div class="soc__chart-body"><div id="ch-rules" class="soc__apex"></div></div>
-          <figcaption class="soc__chart-foot">68,603 rule-driven suggestions</figcaption>
+          <figcaption class="soc__chart-foot">231,102 rule-driven suggestions</figcaption>
         </figure>
       </div>
-      <div class="soc__bottomline"><span class="soc__bottomline-label">Bottom line</span><p class="soc__bottomline-text">Beyond bugs, teams codify their own standards &mdash; nearly 10,000 rules &mdash; and those land at the same rate bug fixes do.</p></div>
+      <div class="soc__bottomline"><span class="soc__bottomline-label">Bottom line</span><p class="soc__bottomline-text">Teams added 24,853 rules in 2026, and the most adopted ones cover PR hygiene, error handling, secrets and TypeScript strictness. Suggestions driven by these rules are implemented 41% of the time, 10 points below bug findings.</p></div>
     </div>
   </section>
 
@@ -545,17 +545,17 @@
   <header class="soc__open" id="s5"><div class="container"><div class="soc__open-grid">
     <span class="soc__open-num">05</span>
     <div class="soc__open-lead"><h2 class="soc__open-h">Models</h2><p class="soc__open-q">Acceptance by the model that ran the review.</p></div>
-    <div class="soc__open-stat"><b>41%</b><span>Gemini, most volume</span></div>
+    <div class="soc__open-stat"><b>26%</b><span>DeepSeek, most volume</span></div>
   </div></div></header>
   <section class="soc__section">
     <div class="container">
       <figure class="soc__chart">
         <div class="soc__chart-head"><span class="soc__chart-num">5.1</span><h3 class="soc__chart-h">By model family</h3></div>
-        <p class="soc__chart-take">Gemini carries most of the volume (41%). Read the gap as a <strong>team signal</strong>, not a model verdict.</p>
+        <p class="soc__chart-take">DeepSeek carries most of the volume (26%). Read the gap as a <strong>team signal</strong>, not a model verdict.</p>
         <div class="soc__chart-body"><div id="ch-models" class="soc__apex"></div></div>
-        <figcaption class="soc__chart-foot">By the model that ran the review &middot; Gemini 44,324, others 358&ndash;980</figcaption>
+        <figcaption class="soc__chart-foot">By the model that ran the review &middot; DeepSeek 84,943, others 14,033&ndash;67,045</figcaption>
       </figure>
-      <div class="soc__bottomline"><span class="soc__bottomline-label">Bottom line</span><p class="soc__bottomline-text">Switching the reviewer model barely moves the outcome &mdash; what drives acceptance is the team, not the model.</p></div>
+      <div class="soc__bottomline"><span class="soc__bottomline-label">Bottom line</span><p class="soc__bottomline-text">Switching the reviewer model barely moves the outcome: what drives acceptance is the team, not the model.</p></div>
     </div>
   </section>
 
@@ -563,7 +563,7 @@
   <header class="soc__open" id="s6"><div class="container"><div class="soc__open-grid">
     <span class="soc__open-num">06</span>
     <div class="soc__open-lead"><h2 class="soc__open-h">The adoption wave</h2><p class="soc__open-q">Who's adopting AI review &mdash; and how it ships.</p></div>
-    <div class="soc__open-stat"><b>&times;17</b><span>more teams / month</span></div>
+    <div class="soc__open-stat"><b>&times;2.9</b><span>more teams / month</span></div>
   </div></div></header>
   <section class="soc__section soc__section--tinted">
     <div class="container">
@@ -571,41 +571,42 @@
         <div class="soc__chart-grid">
           <figure class="soc__chart">
             <div class="soc__chart-head"><span class="soc__chart-num">6.1</span><h3 class="soc__chart-h">Median PR size, by month</h3></div>
-            <p class="soc__chart-take">Platform-wide, PR size <strong>more than doubled</strong>: 73 &rarr; 157 lines.</p>
+            <p class="soc__chart-take">Platform-wide, the median PR went from <strong>116 lines</strong> in January to <strong>217</strong> in October.</p>
             <div class="soc__chart-body"><div id="ch-prsize-time" class="soc__apex"></div></div>
-            <figcaption class="soc__chart-foot">Jan 2025 &ndash; May 2026 &middot; all orgs &middot; median lines changed</figcaption>
+            <figcaption class="soc__chart-foot">Jan &ndash; Dec 2026 &middot; all orgs &middot; median lines changed &middot; December through the 21st</figcaption>
           </figure>
           <figure class="soc__chart">
             <div class="soc__chart-head"><span class="soc__chart-num">6.2</span><h3 class="soc__chart-h">Median time to merge, by month</h3></div>
-            <p class="soc__chart-take">And merge time <strong>collapsed</strong>: 18.9h &rarr; 1.7h.</p>
+            <p class="soc__chart-take">And merge time <strong>collapsed</strong>: 2.6h &rarr; 0.9h.</p>
             <div class="soc__chart-body"><div id="ch-merge-time" class="soc__apex"></div></div>
             <figcaption class="soc__chart-foot">open &rarr; close, merged PRs &middot; median hours</figcaption>
           </figure>
         </div>
 
+
         <figure class="soc__chart">
           <div class="soc__chart-head"><span class="soc__chart-num">6.3</span><h3 class="soc__chart-h">Composition, not behavior</h3></div>
-          <p class="soc__chart-take">Hold the same teams fixed and both trends vanish &mdash; the curve is <strong>who showed up</strong>, not how teams ship.</p>
+          <p class="soc__chart-take">Hold the same teams fixed and <strong>PR size still grows</strong>.</p>
           <div class="soc__chart-body">
             <div class="soc__compare">
               <div class="soc__cc soc__cc--a">
                 <div class="soc__cc-h">All teams (platform)</div>
-                <div class="soc__cc-row"><span>PR size</span><strong>+115%</strong></div>
-                <div class="soc__cc-row"><span>Time to merge</span><strong>&minus;91%</strong></div>
-                <div class="soc__cc-row"><span>Active orgs / mo</span><strong>~17&times;</strong></div>
+                <div class="soc__cc-row"><span>PR size</span><strong>+78%</strong></div>
+                <div class="soc__cc-row"><span>Time to merge</span><strong>&minus;54%</strong></div>
+                <div class="soc__cc-row"><span>Active orgs / mo</span><strong>~2.6&times;</strong></div>
               </div>
               <div class="soc__cc soc__cc--b">
-                <div class="soc__cc-h">Same 24 teams (balanced)</div>
-                <div class="soc__cc-row"><span>PR size</span><strong>&times;1.13 &middot; 13&uarr;/11&darr;</strong></div>
-                <div class="soc__cc-row"><span>Time to merge</span><strong>&times;1.05 &middot; 13&uarr;/11&darr;</strong></div>
-                <div class="soc__cc-row"><span>Verdict</span><strong>coin flip</strong></div>
+                <div class="soc__cc-h">Same 59 teams (balanced)</div>
+                <div class="soc__cc-row"><span>PR size</span><strong>&times;1.39 &middot; 38&uarr;/21&darr;</strong></div>
+                <div class="soc__cc-row"><span>Time to merge</span><strong>&times;1.53 &middot; 29&uarr;/27&darr;</strong></div>
+                <div class="soc__cc-row"><span>Verdict</span><strong>PRs grew in both</strong></div>
               </div>
             </div>
           </div>
-          <figcaption class="soc__chart-foot">Balanced panel: orgs with ≥ 10 PRs/quarter at both ends &middot; Q3 2025 vs Q2 2026</figcaption>
+          <figcaption class="soc__chart-foot">Balanced panel: orgs with ≥ 10 PRs/quarter at both ends &middot; Q1 2026 vs Q4 2026</figcaption>
         </figure>
       </div>
-      <div class="soc__bottomline"><span class="soc__bottomline-label">Bottom line</span><p class="soc__bottomline-text">PRs doubled and merge time fell from 18.9h to 1.7h &mdash; but not because existing teams changed. A new generation is arriving that already ships small and fast by default. The shift is generational, not behavioral.</p></div>
+      <div class="soc__bottomline"><span class="soc__bottomline-label">Bottom line</span><p class="soc__bottomline-text">The median PR grew from 116 lines in January to 217 in October. Over the same year, the number of teams reviewing with Kody each month went from 217 to 635.</p></div>
     </div>
   </section>
 
@@ -613,7 +614,7 @@
   <header class="soc__open" id="s7"><div class="container"><div class="soc__open-grid">
     <span class="soc__open-num">07</span>
     <div class="soc__open-lead"><h2 class="soc__open-h">AI-authored code</h2><p class="soc__open-q">When the author is a machine.</p></div>
-    <div class="soc__open-stat"><b>1.6&times;</b><span>more findings</span></div>
+    <div class="soc__open-stat"><b>1.3&times;</b><span>more findings</span></div>
   </div></div></header>
   <section class="soc__section">
     <div class="container">
@@ -621,57 +622,67 @@
 
         <figure class="soc__chart soc__chart--span2">
           <div class="soc__chart-head"><span class="soc__chart-num">7.1</span><h3 class="soc__chart-h">Declared AI-coauthored share</h3></div>
-          <p class="soc__chart-take">From <strong>0.8% to 30%</strong> in eight months &mdash; and that's a floor.</p>
+          <p class="soc__chart-take">From <strong>8.7% in January to 45.6% in October</strong>, and that&#39;s a floor.</p>
           <div class="soc__chart-body"><div id="ch-adopt" class="soc__apex"></div></div>
-          <figcaption class="soc__chart-foot">Share of all PRs by month opened</figcaption>
+          <figcaption class="soc__chart-foot">Share of all PRs by month opened &middot; December through the 21st</figcaption>
         </figure>
 
         <figure class="soc__chart soc__chart--span2">
           <div class="soc__chart-head"><span class="soc__chart-num">7.2</span><h3 class="soc__chart-h">Which assistant wrote it</h3></div>
-          <p class="soc__chart-take"><strong>Claude</strong> is behind 85% of declared AI-coauthored PRs.</p>
+          <p class="soc__chart-take"><strong>Claude</strong> is behind 89% of declared AI-coauthored PRs.</p>
           <div class="soc__chart-body">
             <div class="soc__asst">
               <div class="soc__asst-row">
                 <span class="soc__asst-name"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><span>Claude</span></span>
-                <span class="soc__asst-track"><span class="soc__asst-fill" style="--w:85%"></span></span>
-                <span class="soc__asst-val">85%</span>
+                <span class="soc__asst-track"><span class="soc__asst-fill" style="--w:89%"></span></span>
+                <span class="soc__asst-val">89%</span>
               </div>
               <div class="soc__asst-row">
                 <span class="soc__asst-name"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></svg><span>Cursor</span></span>
-                <span class="soc__asst-track"><span class="soc__asst-fill" style="--w:13%"></span></span>
-                <span class="soc__asst-val">13%</span>
+                <span class="soc__asst-track"><span class="soc__asst-fill" style="--w:7.5%"></span></span>
+                <span class="soc__asst-val">7.5%</span>
               </div>
               <div class="soc__asst-row">
+                <span class="soc__asst-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8 8 4 12 8 16"/><polyline points="16 8 20 12 16 16"/></svg><span>Amp</span></span>
+                <span class="soc__asst-track"><span class="soc__asst-fill" style="--w:1.9%"></span></span>
+                <span class="soc__asst-val">1.9%</span>
+              </div>
+            <div class="soc__asst-row">
+                <span class="soc__asst-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8 8 4 12 8 16"/><polyline points="16 8 20 12 16 16"/></svg><span>Devin</span></span>
+                <span class="soc__asst-track"><span class="soc__asst-fill" style="--w:1.4%"></span></span>
+                <span class="soc__asst-val">1.4%</span>
+              </div>
+            <div class="soc__asst-row">
                 <span class="soc__asst-name"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.922 16.997C23.061 18.492 18.063 22.02 12 22.02 5.937 22.02.939 18.492.078 16.997A.641.641 0 0 1 0 16.741v-2.869a.883.883 0 0 1 .053-.22c.372-.935 1.347-2.292 2.605-2.656.167-.429.414-1.055.644-1.517a10.098 10.098 0 0 1-.052-1.086c0-1.331.282-2.499 1.132-3.368.397-.406.89-.717 1.474-.952C7.255 2.937 9.248 1.98 11.978 1.98c2.731 0 4.767.957 6.166 2.093.584.235 1.077.546 1.474.952.85.869 1.132 2.037 1.132 3.368 0 .368-.014.733-.052 1.086.23.462.477 1.088.644 1.517 1.258.364 2.233 1.721 2.605 2.656a.841.841 0 0 1 .053.22v2.869a.641.641 0 0 1-.078.256Zm-11.75-5.992h-.344a4.359 4.359 0 0 1-.355.508c-.77.947-1.918 1.492-3.508 1.492-1.725 0-2.989-.359-3.782-1.259a2.137 2.137 0 0 1-.085-.104L4 11.746v6.585c1.435.779 4.514 2.179 8 2.179 3.486 0 6.565-1.4 8-2.179v-6.585l-.098-.104s-.033.045-.085.104c-.793.9-2.057 1.259-3.782 1.259-1.59 0-2.738-.545-3.508-1.492a4.359 4.359 0 0 1-.355-.508Zm2.328 3.25c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm-5 0c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm3.313-6.185c.136 1.057.403 1.913.878 2.497.442.544 1.134.938 2.344.938 1.573 0 2.292-.337 2.657-.751.384-.435.558-1.15.558-2.361 0-1.14-.243-1.847-.705-2.319-.477-.488-1.319-.862-2.824-1.025-1.487-.161-2.192.138-2.533.529-.269.307-.437.808-.438 1.578v.021c0 .265.021.562.063.893Zm-1.626 0c.042-.331.063-.628.063-.894v-.02c-.001-.77-.169-1.271-.438-1.578-.341-.391-1.046-.69-2.533-.529-1.505.163-2.347.537-2.824 1.025-.462.472-.705 1.179-.705 2.319 0 1.211.175 1.926.558 2.361.365.414 1.084.751 2.657.751 1.21 0 1.902-.394 2.344-.938.475-.584.742-1.44.878-2.497Z"/></svg><span>Copilot</span></span>
-                <span class="soc__asst-track"><span class="soc__asst-fill" style="--w:3.6%"></span></span>
-                <span class="soc__asst-val">3.6%</span>
+                <span class="soc__asst-track"><span class="soc__asst-fill" style="--w:0.5%"></span></span>
+                <span class="soc__asst-val">0.5%</span>
               </div>
               <div class="soc__asst-row">
-                <span class="soc__asst-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8 8 4 12 8 16"/><polyline points="16 8 20 12 16 16"/></svg><span>Devin / Codex</span></span>
-                <span class="soc__asst-track"><span class="soc__asst-fill" style="--w:0.3%"></span></span>
-                <span class="soc__asst-val">0.3%</span>
+                <span class="soc__asst-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8 8 4 12 8 16"/><polyline points="16 8 20 12 16 16"/></svg><span>Codex</span></span>
+                <span class="soc__asst-track"><span class="soc__asst-fill" style="--w:0.4%"></span></span>
+                <span class="soc__asst-val">0.4%</span>
               </div>
             </div>
           </div>
-          <figcaption class="soc__chart-foot">Shares sum &gt; 100% &mdash; a few PRs carry more than one assistant's trailer</figcaption>
+          <figcaption class="soc__chart-foot">Shares can sum past 100%: a few PRs carry more than one assistant&#39;s trailer</figcaption>
         </figure>
 
         <figure class="soc__chart soc__chart--span2">
           <div class="soc__chart-head"><span class="soc__chart-num">7.3</span><h3 class="soc__chart-h">AI vs human-only</h3></div>
-          <p class="soc__chart-take"><strong>2.6&times; larger</strong> &mdash; and fixed more often.</p>
+          <p class="soc__chart-take"><strong>2.6&times; larger</strong>, and fixed at the same rate.</p>
           <div class="soc__chart-body">
             <div class="soc__compare soc__reveal">
               <div class="soc__cc soc__cc--a">
                 <div class="soc__cc-h">AI</div>
-                <div class="soc__cc-row"><span>PR size</span><strong>275</strong></div>
-                <div class="soc__cc-row"><span>Findings/PR</span><strong>~2.0</strong></div>
-                <div class="soc__cc-row"><span>Implemented</span><strong>42.3%</strong></div>
+                <div class="soc__cc-row"><span>PR size</span><strong>285</strong></div>
+                <div class="soc__cc-row"><span>Findings/PR</span><strong>~1.1</strong></div>
+                <div class="soc__cc-row"><span>Implemented</span><strong>46.6%</strong></div>
               </div>
               <div class="soc__cc soc__cc--b">
                 <div class="soc__cc-h">Human</div>
-                <div class="soc__cc-row"><span>PR size</span><strong>107</strong></div>
-                <div class="soc__cc-row"><span>Findings/PR</span><strong>~1.3</strong></div>
-                <div class="soc__cc-row"><span>Implemented</span><strong>31.1%</strong></div>
+                <div class="soc__cc-row"><span>PR size</span><strong>111</strong></div>
+                <div class="soc__cc-row"><span>Findings/PR</span><strong>~0.85</strong></div>
+                <div class="soc__cc-row"><span>Implemented</span><strong>46.3%</strong></div>
               </div>
             </div>
           </div>
@@ -680,16 +691,16 @@
 
         <figure class="soc__chart soc__chart--span2">
           <div class="soc__chart-head"><span class="soc__chart-num">7.4</span><h3 class="soc__chart-h">By finding class &mdash; AI vs human</h3></div>
-          <p class="soc__chart-take">More findings, fixed more &mdash; <strong>every class</strong>. Widest gap: rules, 2.1&times;.</p>
+          <p class="soc__chart-take">More findings in <strong>every class</strong>. Widest gap: rules, 1.75&times;.</p>
           <div class="soc__chart-body">
             <div class="soc__tablewrap">
               <table class="soc__table">
                 <thead><tr><th>Class</th><th class="num">Per 100 PRs (AI/human)</th><th class="num">Implemented (AI/human)</th></tr></thead>
                 <tbody>
-                  <tr><td class="lead">Bugs</td><td class="num">95 / 72</td><td class="num"><span class="hi">44.2%</span> / 32.5%</td></tr>
-                  <tr><td class="lead">Custom rules</td><td class="num">95 / 45</td><td class="num"><span class="hi">40.1%</span> / 28.5%</td></tr>
-                  <tr><td class="lead">Security</td><td class="num">7.1 / 5.2</td><td class="num"><span class="hi">42.3%</span> / 29.4%</td></tr>
-                  <tr><td class="lead">Performance</td><td class="num">4.9 / 3.3</td><td class="num"><span class="hi">47.7%</span> / 36.1%</td></tr>
+                  <tr><td class="lead">Bugs</td><td class="num">51 / 48</td><td class="num"><span class="hi">51.8%</span> / 49.7%</td></tr>
+                  <tr><td class="lead">Custom rules</td><td class="num">50 / 29</td><td class="num"><span class="hi">40.9%</span> / 40.8%</td></tr>
+                  <tr><td class="lead">Security</td><td class="num">4.7 / 4.1</td><td class="num"><span class="hi">49.2%</span> / 43.9%</td></tr>
+                  <tr><td class="lead">Performance</td><td class="num">5.8 / 4.7</td><td class="num"><span class="hi">46.9%</span> / 48.9%</td></tr>
                 </tbody>
               </table>
             </div>
@@ -698,7 +709,7 @@
         </figure>
 
       </div>
-      <div class="soc__bottomline"><span class="soc__bottomline-label">Bottom line</span><p class="soc__bottomline-text">AI already writes a third of the code we see &mdash; in bigger PRs that draw more of every kind of finding, broken team rules most of all.</p></div>
+      <div class="soc__bottomline"><span class="soc__bottomline-label">Bottom line</span><p class="soc__bottomline-text">AI-coauthored PRs were 36% of all PRs in 2026, and 89% of them carry a Claude trailer. They are 2.6&times; larger and draw 1.3&times; more findings, with team rules broken 1.75&times; as often.</p></div>
     </div>
   </section>
 
@@ -706,24 +717,24 @@
   <header class="soc__open" id="s8"><div class="container"><div class="soc__open-grid">
     <span class="soc__open-num">08</span>
     <div class="soc__open-lead"><h2 class="soc__open-h">Merged anyway</h2><p class="soc__open-q">Critical flags that ship unaddressed.</p></div>
-    <div class="soc__open-stat"><b>71.8%</b><span>shipped open</span></div>
+    <div class="soc__open-stat"><b>62.5%</b><span>shipped open</span></div>
   </div></div></header>
   <section class="soc__section soc__section--tinted">
     <div class="container">
       <figure class="soc__chart">
         <div class="soc__chart-head"><span class="soc__chart-num">8.1</span><h3 class="soc__chart-h">Flags shipped unaddressed</h3></div>
-        <p class="soc__chart-take"><strong>71.8%</strong> of flagged merged PRs ship with one still open.</p>
+        <p class="soc__chart-take"><strong>62.5%</strong> of flagged merged PRs ship with one still open.</p>
         <div class="soc__chart-body">
           <div class="soc__stats">
-            <div class="soc__stat soc__stat--accent"><span class="soc__stat-n">71.8%</span><span class="soc__stat-l">flagged PRs ship with ≥1 open</span></div>
-            <div class="soc__stat"><span class="soc__stat-n">60%</span><span class="soc__stat-l">security flags unaddressed</span></div>
-            <div class="soc__stat"><span class="soc__stat-n">64%</span><span class="soc__stat-l">critical flags unaddressed</span></div>
-            <div class="soc__stat"><span class="soc__stat-n">58% / 74%</span><span class="soc__stat-l">AI vs human-written code</span></div>
+            <div class="soc__stat soc__stat--accent"><span class="soc__stat-n">62.5%</span><span class="soc__stat-l">flagged PRs ship with ≥1 open</span></div>
+            <div class="soc__stat"><span class="soc__stat-n">47%</span><span class="soc__stat-l">security flags unaddressed</span></div>
+            <div class="soc__stat"><span class="soc__stat-n">54%</span><span class="soc__stat-l">critical flags unaddressed</span></div>
+            <div class="soc__stat"><span class="soc__stat-n">62% / 63%</span><span class="soc__stat-l">AI vs human-written code</span></div>
           </div>
         </div>
-        <figcaption class="soc__chart-foot">n = 13,609 flagged merged PRs &middot; folds in false positives &amp; accepted risk</figcaption>
+        <figcaption class="soc__chart-foot">n = 32,676 flagged merged PRs &middot; folds in false positives &amp; accepted risk</figcaption>
       </figure>
-      <div class="soc__bottomline"><span class="soc__bottomline-label">Bottom line</span><p class="soc__bottomline-text">Flagging isn't a gate: 7 in 10 critical flags get merged anyway. Without something that blocks the merge, review is just advice.</p></div>
+      <div class="soc__bottomline"><span class="soc__bottomline-label">Bottom line</span><p class="soc__bottomline-text">Flagging isn't a gate: 6 in 10 critical flags get merged anyway. Without something that blocks the merge, review is just advice.</p></div>
     </div>
   </section>
 
@@ -731,42 +742,42 @@
   <header class="soc__open" id="s9"><div class="container"><div class="soc__open-grid">
     <span class="soc__open-num">09</span>
     <div class="soc__open-lead"><h2 class="soc__open-h">Economics</h2><p class="soc__open-q">What it costs to run the reviewer.</p></div>
-    <div class="soc__open-stat"><b>$1.50</b><span>per PR reviewed</span></div>
+    <div class="soc__open-stat"><b>$2.66</b><span>per PR reviewed</span></div>
   </div></div></header>
   <section class="soc__section">
     <div class="container">
       <div class="soc__chart-grid">
         <figure class="soc__chart">
           <div class="soc__chart-head"><span class="soc__chart-num">9.1</span><h3 class="soc__chart-h">Volume &amp; latency</h3></div>
-          <p class="soc__chart-take">Input-heavy &mdash; <strong>~14:1</strong>, ~2.4 min per review.</p>
+          <p class="soc__chart-take">Input-heavy: <strong>~25:1</strong>, ~3.9 min per review.</p>
           <div class="soc__chart-body">
             <div class="soc__split">
               <div class="soc__split-bar">
-                <span class="soc__split-seg soc__split-seg--in" style="--w:93.4%">14.3B input</span>
-                <span class="soc__split-seg soc__split-seg--out" style="--w:6.6%"></span>
+                <span class="soc__split-seg soc__split-seg--in" style="--w:96.1%">738.9B input</span>
+                <span class="soc__split-seg soc__split-seg--out" style="--w:3.9%"></span>
               </div>
               <div class="soc__split-legend">
-                <span><i style="background:var(--color-primary)"></i>Input 14.3B</span>
-                <span><i style="background:var(--color-secondary)"></i>Output 1.0B</span>
-                <span><b>~14:1</b> &mdash; re-reads the whole file every call</span>
+                <span><i style="background:var(--color-primary)"></i>Input 738.9B</span>
+                <span><i style="background:var(--color-secondary)"></i>Output 29.7B</span>
+                <span><b>~25:1</b>: re-reads the whole file every call</span>
               </div>
             </div>
             <div class="soc__stats soc__stats--2">
-              <div class="soc__stat"><span class="soc__stat-n">211,892</span><span class="soc__stat-l">LLM calls</span></div>
-              <div class="soc__stat"><span class="soc__stat-n">~470K</span><span class="soc__stat-l">input tokens / PR</span></div>
+              <div class="soc__stat"><span class="soc__stat-n">13,141,157</span><span class="soc__stat-l">LLM calls</span></div>
+              <div class="soc__stat"><span class="soc__stat-n">~1.07M</span><span class="soc__stat-l">input tokens / PR</span></div>
             </div>
           </div>
-          <figcaption class="soc__chart-foot">May 2026 &middot; median call 13.3s, p95 66.5s, full review ~2.4 min</figcaption>
+          <figcaption class="soc__chart-foot">2026 &middot; median call 5.8s, p95 133.4s, full review ~3.9 min</figcaption>
         </figure>
 
         <figure class="soc__chart">
           <div class="soc__chart-head"><span class="soc__chart-num">9.2</span><h3 class="soc__chart-h">Cost per PR, by model</h3></div>
-          <p class="soc__chart-take">Same workload, each model's list price &mdash; <strong>$0.10</strong> to <strong>$3.75</strong> per PR (~38&times;).</p>
+          <p class="soc__chart-take">Same workload, each model's list price: <strong>$0.74</strong> to <strong>$6.66</strong> per PR (~9&times;).</p>
           <div class="soc__chart-body"><div id="ch-cost" class="soc__apex"></div></div>
-          <figcaption class="soc__chart-foot">Same May-2026 workload (14.3B in / 1.0B out) at each model's list price, sourced Jun 2026 &middot; ~2.75&times; for a landed fix</figcaption>
+          <figcaption class="soc__chart-foot">Same 2026 workload (738.9B in / 29.7B out) at each model's list price, sourced Dec 2026 &middot; ~2.47&times; for a landed fix</figcaption>
         </figure>
       </div>
-      <div class="soc__bottomline"><span class="soc__bottomline-label">Bottom line</span><p class="soc__bottomline-text">Reviewing a PR is cheap and input-bound &mdash; but model choice swings the bill ~38&times;. The lever is which model, not whether to review.</p></div>
+      <div class="soc__bottomline"><span class="soc__bottomline-label">Bottom line</span><p class="soc__bottomline-text">Reviewing a PR is cheap and input-bound, but model choice swings the bill ~9&times;. The lever is which model, not whether to review.</p></div>
     </div>
   </section>
 
@@ -780,7 +791,7 @@
             <table class="soc__table">
               <tbody>
                 <tr><td class="lead" style="white-space:nowrap;">Source</td><td>Kodus production pipeline &mdash; GitHub, GitLab, Bitbucket, Azure DevOps.</td></tr>
-                <tr><td class="lead" style="white-space:nowrap;">Window</td><td>PRs created 2025-09-01 onward, through the 2026-06-08 snapshot.</td></tr>
+                <tr><td class="lead" style="white-space:nowrap;">Window</td><td>PRs created 2026-01-01 onward, through the 2026-12-21 snapshot.</td></tr>
                 <tr><td class="lead" style="white-space:nowrap;">Scope</td><td>Bugs, security, performance, custom rules. Deprecated categories excluded.</td></tr>
                 <tr><td class="lead" style="white-space:nowrap;">"Implemented"</td><td>Flagged lines changed on a later commit. Measured from the diff &mdash; silent ignores counted.</td></tr>
                 <tr><td class="lead" style="white-space:nowrap;">Privacy</td><td>No slice under 50 suggestions. No org, repo, or PR identifiers exposed.</td></tr>
@@ -797,10 +808,10 @@
     <div class="container">
       <span class="soc__divider-num" style="display:block;text-align:left;">The takeaways</span>
       <div class="soc__stats" style="margin:18px 0 56px;">
-        <div class="soc__stat soc__stat--accent"><span class="soc__stat-n">1.6&times;</span><span class="soc__stat-l">more review findings on AI-authored code</span></div>
-        <div class="soc__stat soc__stat--accent"><span class="soc__stat-n">48%</span><span class="soc__stat-l">of suggestions get fixed &mdash; up from 25%</span></div>
-        <div class="soc__stat soc__stat--accent"><span class="soc__stat-n">71.8%</span><span class="soc__stat-l">of flagged PRs merge with a flag still open</span></div>
-        <div class="soc__stat soc__stat--accent"><span class="soc__stat-n">30%</span><span class="soc__stat-l">of PRs now declare AI authorship</span></div>
+        <div class="soc__stat soc__stat--accent"><span class="soc__stat-n">1.3&times;</span><span class="soc__stat-l">more review findings on AI-authored code</span></div>
+        <div class="soc__stat soc__stat--accent"><span class="soc__stat-n">48%</span><span class="soc__stat-l">of suggestions get fixed, up from 30%</span></div>
+        <div class="soc__stat soc__stat--accent"><span class="soc__stat-n">62.5%</span><span class="soc__stat-l">of flagged PRs merge with a flag still open</span></div>
+        <div class="soc__stat soc__stat--accent"><span class="soc__stat-n">36%</span><span class="soc__stat-l">of PRs now declare AI authorship</span></div>
       </div>
       <span class="soc__divider-num" style="display:block;text-align:left;">Run it on your PRs</span>
       <h2 class="soc__final-title">See what gets caught <span class="highlight">in your code.</span></h2>
@@ -809,7 +820,7 @@
         <a href="<?php echo esc_url(home_url('/pricing/')); ?>" class="btn btn--primary">Try Kodus free</a>
         <a href="https://github.com/kodustech/kodus-ai" target="_blank" rel="noopener" class="btn btn--outline-light">Star on GitHub</a>
       </div>
-      <p class="soc__cite">State of AI Code Review (2026-Q2) &middot; Research by Kodus &middot; <a href="<?php echo esc_url(home_url('/data/')); ?>">kodus.io/data</a> &middot; <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+      <p class="soc__cite">State of AI Code Review (2026) &middot; Research by Kodus &middot; <a href="<?php echo esc_url(home_url('/data/')); ?>">kodus.io/data</a> &middot; <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
     </div>
   </section>
 
@@ -830,12 +841,12 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "State of AI Code Review 2026",
-  "alternateName": "State of AI Code Review (2026-Q2)",
-  "description": "What happens after an AI leaves a review comment on a pull request. 180,739 suggestions delivered to 530 organizations across 140,662 reviewed PRs; 33.2% became code. Kodus production pipeline, Sep 2025 to Jun 2026.",
+  "alternateName": "State of AI Code Review (2026)",
+  "description": "What happens after an AI leaves a review comment on a pull request. 599,402 suggestions delivered to 1,243 organizations across 632,615 reviewed PRs; 46.4% became code. Kodus production pipeline, Jan to Dec 2026.",
   "url": "https://kodus.io/data/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "creator": {"@type": "Organization", "name": "Kodus", "url": "https://kodus.io/"},
-  "temporalCoverage": "2025-09-01/2026-06-08",
+  "temporalCoverage": "2026-01-01/2026-12-21",
   "keywords": ["AI code review", "pull requests", "code review acceptance rate", "software security", "LLM"]
 }
 </script>
@@ -927,31 +938,31 @@
       var el = document.querySelector('#ch-hero-climb'); if (!el) return;
       new ApexCharts(el, {
         chart: { type: 'area', height: '100%', width: '100%', sparkline: { enabled: true }, animations: { enabled: true, speed: 1200, easing: 'easeinout' } },
-        series: [{ name: 'become code', data: [25.1,27.8,22.0,28.2,29.3,36.5,37.0,36.2,47.5] }],
+        series: [{ name: 'become code', data: [30.1,39.0,39.7,40.8,49.2,51.7,54.1,51.1,42.5,44.7,48.4,47.5] }],
         colors: ['#F8B76D'],
         stroke: { curve: 'smooth', width: 4, lineCap: 'round' },
         fill: { type: 'gradient', gradient: { shadeIntensity: 1, opacityFrom: 0.42, opacityTo: 0.02, stops: [0, 100] } },
-        markers: { size: 0, discrete: [{ seriesIndex: 0, dataPointIndex: 8, fillColor: '#101019', strokeColor: '#F8B76D', size: 7, strokeWidth: 3 }], hover: { sizeOffset: 2 } },
+        markers: { size: 0, discrete: [{ seriesIndex: 0, dataPointIndex: 11, fillColor: '#101019', strokeColor: '#F8B76D', size: 7, strokeWidth: 3 }], hover: { sizeOffset: 2 } },
         tooltip: { enabled: false }
       }).render();
     })();
 
     // 1.1 — implementation rate over time
     area('#ch-trend',
-      ["Sep '25","Oct","Nov","Dec","Jan '26","Feb","Mar","Apr","May '26"],
-      [25.1,27.8,22.0,28.2,29.3,36.5,37.0,36.2,47.5],
-      { height: 300, max: 55, name: 'Any implementation' });
+      ["Jan '26","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec '26"],
+      [30.1,39.0,39.7,40.8,49.2,51.7,54.1,51.1,42.5,44.7,48.4,47.5],
+      { height: 300, max: 60, name: 'Any implementation' });
 
     // 1.2 — outcome donut
     (function () {
       var el = document.querySelector('#ch-outcome'); if (!el) return;
       var opt = base('donut', 280);
-      opt.series = [17.2, 16.1, 66.8];
+      opt.series = [33.1, 13.3, 53.6];
       opt.labels = ['Applied exactly', 'Adapted to fit', 'Ignored'];
       opt.colors = [C.good, C.peach, C.dim];
       opt.stroke = { colors: ['#181825'], width: 2 };
       opt.legend = { position: 'right', fontSize: '13px', fontFamily: FONT, labels: { colors: C.text }, itemMargin: { vertical: 4 }, formatter: function (name, w) { return name + '  ' + w.w.globals.series[w.seriesIndex] + '%'; } };
-      opt.plotOptions = { pie: { donut: { size: '64%', labels: { show: true, value: { color: C.primary, fontSize: '20px', fontFamily: FONT, fontWeight: 700, formatter: function (v) { return v + '%'; } }, total: { show: true, label: 'fixed', color: C.muted, fontSize: '11px', fontFamily: FONT, formatter: function () { return '33.2%'; } } } } } };
+      opt.plotOptions = { pie: { donut: { size: '64%', labels: { show: true, value: { color: C.primary, fontSize: '20px', fontFamily: FONT, fontWeight: 700, formatter: function (v) { return v + '%'; } }, total: { show: true, label: 'fixed', color: C.muted, fontSize: '11px', fontFamily: FONT, formatter: function () { return '46.4%'; } } } } } };
       opt.tooltip.y = { formatter: pct };
       opt.responsive = [{ breakpoint: 600, options: { legend: { position: 'bottom' } } }];
       new ApexCharts(el, opt).render();
@@ -959,49 +970,49 @@
 
     // 1.4 — by language
     hbar('#ch-lang',
-      ['Rust','Elixir','Go','Vue','Python','PHP','Ruby','TypeScript','JavaScript'],
-      [59.7,46.8,45.4,43.7,39.9,36.2,35.5,33.8,33.4],
-      { height: 360, max: 66 });
+      ['Elixir','Swift','C/C++','Vue','Go','TypeScript','Kotlin','Python','Ruby','JavaScript','Dart','Rust','PHP','C#','Java'],
+      [57.6,56.0,54.9,54.7,54.4,49.7,48.2,47.5,46.6,46.5,46.5,45.2,43.8,30.8,30.5],
+      { height: 480, max: 64 });
 
     // 1.5 — by severity (Critical dimmed)
-    hbar('#ch-sev', ['Low','High','Medium','Critical'], [35.2,34.4,33.9,30.1],
-      { height: 200, max: 40, colors: [C.primary, C.primary, C.primary, C.dim] });
+    hbar('#ch-sev', ['Low','Medium','High','Critical'], [50.3,49.7,45.6,39.9],
+      { height: 200, max: 56, colors: [C.primary, C.primary, C.primary, C.dim] });
 
     // 1.6 — by PR size (XS dimmed)
-    hbar('#ch-prsize', ['XS ≤50','S 51-200','M 201-500','L 501-1k','XL 1k+'], [24.3,30.5,35.7,36.6,33.6],
-      { height: 230, max: 42, colors: [C.dim, C.primary, C.primary, C.primary, C.primary] });
+    hbar('#ch-prsize', ['XS ≤50','S 51-200','M 201-500','L 501-1k','XL 1k+'], [40.8,45.5,47.8,50.3,45.8],
+      { height: 230, max: 56, colors: [C.dim, C.primary, C.primary, C.primary, C.primary] });
 
     // 4.2 — rules vs other signal
-    hbar('#ch-rules', ['Performance','Bugs','Custom rules','Security'], [38.2,34.5,31.3,31.2],
-      { height: 200, max: 42 });
+    hbar('#ch-rules', ['Bugs','Performance','Security','Custom rules'], [50.5,48.0,46.0,40.8],
+      { height: 200, max: 56 });
 
-    // 5.1 — by model family (lilac = swapped-in, orange = Gemini volume leader, dim = low)
-    hbar('#ch-models', ['GLM','GPT','DeepSeek','Claude','Gemini','MiniMax','Kimi'], [60,55,54,52,41,32,30],
-      { height: 300, max: 66, colors: [C.secondary, C.secondary, C.secondary, C.secondary, C.primary, C.dim, C.dim] });
+    // 5.1 — by model family (orange = volume leader)
+    hbar('#ch-models', ['Kimi','GPT','Claude','GLM','Gemini','MiniMax','DeepSeek'], [56.1,53.2,49.9,47.2,46.0,45.8,43.8],
+      { height: 300, max: 66, colors: [C.secondary, C.secondary, C.secondary, C.secondary, C.secondary, C.secondary, C.primary] });
 
     // 6.1 / 6.2 — PR velocity over time (full platform, monthly)
-    var MONTHS17 = ["Jan '25","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec","Jan '26","Feb","Mar","Apr","May '26"];
-    area('#ch-prsize-time', MONTHS17,
-      [73,67,62,74,63,68,71,85,89,106,107,87,111,131,146,141,157],
-      { height: 280, max: 175, unit: '', xticks: 5, name: 'Median PR size' });
-    area('#ch-merge-time', MONTHS17,
-      [18.9,16.6,17.9,10,7.1,6.6,3.4,4.9,6.9,6.4,4.3,2.6,2.3,2.4,2.7,2,1.7],
-      { height: 280, max: 20, unit: 'h', xticks: 5, name: 'Median merge time' });
+    var MONTHS12 = ["Jan '26","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec '26"];
+    area('#ch-prsize-time', MONTHS12,
+      [116,99,123,107,125,130,102,160,188,217,196,185],
+      { height: 280, max: 240, unit: '', xticks: 6, name: 'Median PR size' });
+    area('#ch-merge-time', MONTHS12,
+      [2.6,2.0,2.7,2.7,2.6,2.1,1.5,1.6,1.5,1.4,1.2,0.9],
+      { height: 280, max: 3, unit: 'h', xticks: 6, name: 'Median merge time' });
 
-    // 9.2 — cost per PR by model (real list prices, same May-2026 workload)
+    // 9.2 — cost per PR by model (real list prices, same 2026 workload)
     (function () {
       var el = document.querySelector('#ch-cost'); if (!el) return;
       var rows = [
-        { m: 'Gemini Flash',      v: 0.10 },
-        { m: 'GLM-4.7',           v: 0.40 },
-        { m: 'Kimi K2.7',         v: 0.65 },
-        { m: 'Gemini 2.5 Pro',    v: 1.03 },
-        { m: 'DeepSeek V4 Pro',   v: 1.04 },
-        { m: 'Gemini 3.1 Pro',    v: 1.50 },
-        { m: 'GPT-5.4',           v: 1.87 },
-        { m: 'Claude Sonnet 4.6', v: 2.14 },
-        { m: 'Claude Opus 4.8',   v: 3.56 },
-        { m: 'GPT-5.5',           v: 3.75 }
+        { m: 'GLM-4.7',           v: 0.74 },
+        { m: 'Gemini Flash',      v: 0.97 },
+        { m: 'Kimi K2.7',         v: 1.19 },
+        { m: 'DeepSeek V4 Pro',   v: 1.59 },
+        { m: 'Gemini 2.5 Pro',    v: 1.77 },
+        { m: 'Gemini 3.1 Pro',    v: 2.66 },
+        { m: 'GPT-5.4',           v: 3.33 },
+        { m: 'Claude Sonnet 4.6', v: 3.87 },
+        { m: 'Claude Opus 4.8',   v: 6.44 },
+        { m: 'GPT-5.5',           v: 6.66 }
       ];
       var opt = base('bar', 380);
       opt.series = [{ name: 'Per PR', data: rows.map(function (r) { return r.v; }) }];
@@ -1009,7 +1020,7 @@
       opt.plotOptions = { bar: { horizontal: true, borderRadius: 3, barHeight: '66%', distributed: true, dataLabels: { position: 'top' } } };
       opt.legend = { show: false };
       opt.dataLabels = { enabled: true, textAnchor: 'start', offsetX: 8, formatter: function (v) { return '$' + v.toFixed(2); }, style: { fontSize: '11px', fontWeight: 700, colors: ['#F3F3F7'], fontFamily: FONT } };
-      opt.xaxis = { categories: rows.map(function (r) { return r.m; }), min: 0, max: 4.3, tickAmount: 4, labels: { style: { colors: C.muted, fontSize: '11px', fontFamily: FONT }, formatter: function (v) { return '$' + v; } }, axisBorder: { show: false }, axisTicks: { show: false } };
+      opt.xaxis = { categories: rows.map(function (r) { return r.m; }), min: 0, max: 7.6, tickAmount: 4, labels: { style: { colors: C.muted, fontSize: '11px', fontFamily: FONT }, formatter: function (v) { return '$' + v; } }, axisBorder: { show: false }, axisTicks: { show: false } };
       opt.yaxis = { labels: { style: { colors: C.text, fontSize: '12px', fontFamily: FONT } } };
       opt.grid.xaxis = { lines: { show: true } }; opt.grid.yaxis = { lines: { show: false } };
       opt.tooltip.y = { formatter: function (v) { return '$' + v.toFixed(2) + ' per PR  ·  ~$' + (v * 2.75).toFixed(2) + ' per landed fix'; } };
@@ -1018,9 +1029,9 @@
 
     // 7.1 — AI-coauthored share over time
     area('#ch-adopt',
-      ["Sep '25","Dec '25","Feb '26","Mar '26","Apr '26","May '26"],
-      [0.8,4.3,10.1,17.1,21.2,29.9],
-      { height: 300, max: 35, name: 'AI-coauthored share' });
+      ["Jan '26","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec '26"],
+      [8.7,10.9,14.8,18.3,28.0,36.9,34.4,34.4,38.7,45.6,41.0,38.5],
+      { height: 300, max: 50, name: 'AI-coauthored share' });
 
     // ApexCharts can capture a stale parent width at init; nudge it to refit once layout settles.
     function refit() { try { window.dispatchEvent(new Event('resize')); } catch (e) {} }

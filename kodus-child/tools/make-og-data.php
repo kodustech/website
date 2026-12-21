@@ -60,7 +60,7 @@ imagettftext($im, 15, 0, $PAD + 24, $eyeY, $muted, $MONOB, 'STATE OF AI CODE REV
 $hSize = 50; $lineH = 82; $hy = 290;
 imagettftext($im, $hSize, 0, $PAD, $hy, $text, $PIXEL, 'AI writes');
 // line 2: orange "1.6x" + white " more bugs"
-$part1 = "1.6\xC3\x97"; $part2 = ' more bugs';
+$part1 = "1.3\xC3\x97"; $part2 = ' more bugs';
 imagettftext($im, $hSize, 0, $PAD, $hy + $lineH, $orange, $PIXEL, $part1);
 $w1 = tw($PIXEL, $hSize, $part1);
 imagettftext($im, $hSize, 0, $PAD + $w1, $hy + $lineH, $text, $PIXEL, $part2);
@@ -69,8 +69,6 @@ imagettftext($im, $hSize, 0, $PAD, $hy + 2 * $lineH, $text, $PIXEL, 'than humans
 
 // subline (mono) near bottom
 $sy = 560;
-imagettftext($im, 20, 0, $PAD, $sy, $muted, $MONO, 'Per PR, AI-authored code draws more review findings');
-imagettftext($im, 17, 0, $PAD, $sy + 32, $dim, $MONO, "22,743 AI PRs  \xC2\xB7  measured from the diff, not benchmarks");
 
 // orange accent bar on far left
 imagefilledrectangle($im, 0, 0, 8, $H, $orange);
