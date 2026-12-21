@@ -69,8 +69,6 @@ imagettftext($im, $hSize, 0, $PAD, $hy + 2 * $lineH, $text, $PIXEL, 'than humans
 
 // subline (mono) near bottom
 $sy = 560;
-imagettftext($im, 20, 0, $PAD, $sy, $muted, $MONO, 'Per PR, AI-authored code draws more review findings');
-imagettftext($im, 17, 0, $PAD, $sy + 32, $dim, $MONO, "229,700 AI PRs  \xC2\xB7  measured from the diff, not benchmarks");
 
 // orange accent bar on far left
 imagefilledrectangle($im, 0, 0, 8, $H, $orange);

@@ -545,17 +545,17 @@
   <header class="soc__open" id="s5"><div class="container"><div class="soc__open-grid">
     <span class="soc__open-num">05</span>
     <div class="soc__open-lead"><h2 class="soc__open-h">Models</h2><p class="soc__open-q">Acceptance by the model that ran the review.</p></div>
-    <div class="soc__open-stat"><b>41%</b><span>Gemini, most volume</span></div>
+    <div class="soc__open-stat"><b>26%</b><span>DeepSeek, most volume</span></div>
   </div></div></header>
   <section class="soc__section">
     <div class="container">
       <figure class="soc__chart">
         <div class="soc__chart-head"><span class="soc__chart-num">5.1</span><h3 class="soc__chart-h">By model family</h3></div>
-        <p class="soc__chart-take">Gemini carries most of the volume (41%). Read the gap as a <strong>team signal</strong>, not a model verdict.</p>
+        <p class="soc__chart-take">DeepSeek carries most of the volume (26%). Read the gap as a <strong>team signal</strong>, not a model verdict.</p>
         <div class="soc__chart-body"><div id="ch-models" class="soc__apex"></div></div>
-        <figcaption class="soc__chart-foot">By the model that ran the review &middot; Gemini 44,324, others 358&ndash;980</figcaption>
+        <figcaption class="soc__chart-foot">By the model that ran the review &middot; DeepSeek 84,943, others 14,033&ndash;67,045</figcaption>
       </figure>
-      <div class="soc__bottomline"><span class="soc__bottomline-label">Bottom line</span><p class="soc__bottomline-text">Switching the reviewer model barely moves the outcome &mdash; what drives acceptance is the team, not the model.</p></div>
+      <div class="soc__bottomline"><span class="soc__bottomline-label">Bottom line</span><p class="soc__bottomline-text">Switching the reviewer model barely moves the outcome: what drives acceptance is the team, not the model.</p></div>
     </div>
   </section>
 
@@ -577,7 +577,7 @@
           </figure>
           <figure class="soc__chart">
             <div class="soc__chart-head"><span class="soc__chart-num">6.2</span><h3 class="soc__chart-h">Median time to merge, by month</h3></div>
-            <p class="soc__chart-take">And merge time <strong>collapsed</strong>: 18.9h &rarr; 1.7h.</p>
+            <p class="soc__chart-take">And merge time <strong>collapsed</strong>: 2.6h &rarr; 0.9h.</p>
             <div class="soc__chart-body"><div id="ch-merge-time" class="soc__apex"></div></div>
             <figcaption class="soc__chart-foot">open &rarr; close, merged PRs &middot; median hours</figcaption>
           </figure>
@@ -592,13 +592,13 @@
               <div class="soc__cc soc__cc--a">
                 <div class="soc__cc-h">All teams (platform)</div>
                 <div class="soc__cc-row"><span>PR size</span><strong>+78%</strong></div>
-                <div class="soc__cc-row"><span>Time to merge</span><strong>&minus;91%</strong></div>
+                <div class="soc__cc-row"><span>Time to merge</span><strong>&minus;54%</strong></div>
                 <div class="soc__cc-row"><span>Active orgs / mo</span><strong>~2.6&times;</strong></div>
               </div>
               <div class="soc__cc soc__cc--b">
                 <div class="soc__cc-h">Same 59 teams (balanced)</div>
                 <div class="soc__cc-row"><span>PR size</span><strong>&times;1.39 &middot; 38&uarr;/21&darr;</strong></div>
-                <div class="soc__cc-row"><span>Time to merge</span><strong>&times;1.05 &middot; 13&uarr;/11&darr;</strong></div>
+                <div class="soc__cc-row"><span>Time to merge</span><strong>&times;1.53 &middot; 29&uarr;/27&darr;</strong></div>
                 <div class="soc__cc-row"><span>Verdict</span><strong>PRs grew in both</strong></div>
               </div>
             </div>
@@ -717,24 +717,24 @@
   <header class="soc__open" id="s8"><div class="container"><div class="soc__open-grid">
     <span class="soc__open-num">08</span>
     <div class="soc__open-lead"><h2 class="soc__open-h">Merged anyway</h2><p class="soc__open-q">Critical flags that ship unaddressed.</p></div>
-    <div class="soc__open-stat"><b>71.8%</b><span>shipped open</span></div>
+    <div class="soc__open-stat"><b>62.5%</b><span>shipped open</span></div>
   </div></div></header>
   <section class="soc__section soc__section--tinted">
     <div class="container">
       <figure class="soc__chart">
         <div class="soc__chart-head"><span class="soc__chart-num">8.1</span><h3 class="soc__chart-h">Flags shipped unaddressed</h3></div>
-        <p class="soc__chart-take"><strong>71.8%</strong> of flagged merged PRs ship with one still open.</p>
+        <p class="soc__chart-take"><strong>62.5%</strong> of flagged merged PRs ship with one still open.</p>
         <div class="soc__chart-body">
           <div class="soc__stats">
-            <div class="soc__stat soc__stat--accent"><span class="soc__stat-n">71.8%</span><span class="soc__stat-l">flagged PRs ship with ≥1 open</span></div>
-            <div class="soc__stat"><span class="soc__stat-n">60%</span><span class="soc__stat-l">security flags unaddressed</span></div>
-            <div class="soc__stat"><span class="soc__stat-n">64%</span><span class="soc__stat-l">critical flags unaddressed</span></div>
-            <div class="soc__stat"><span class="soc__stat-n">58% / 74%</span><span class="soc__stat-l">AI vs human-written code</span></div>
+            <div class="soc__stat soc__stat--accent"><span class="soc__stat-n">62.5%</span><span class="soc__stat-l">flagged PRs ship with ≥1 open</span></div>
+            <div class="soc__stat"><span class="soc__stat-n">47%</span><span class="soc__stat-l">security flags unaddressed</span></div>
+            <div class="soc__stat"><span class="soc__stat-n">54%</span><span class="soc__stat-l">critical flags unaddressed</span></div>
+            <div class="soc__stat"><span class="soc__stat-n">62% / 63%</span><span class="soc__stat-l">AI vs human-written code</span></div>
           </div>
         </div>
-        <figcaption class="soc__chart-foot">n = 13,609 flagged merged PRs &middot; folds in false positives &amp; accepted risk</figcaption>
+        <figcaption class="soc__chart-foot">n = 32,676 flagged merged PRs &middot; folds in false positives &amp; accepted risk</figcaption>
       </figure>
-      <div class="soc__bottomline"><span class="soc__bottomline-label">Bottom line</span><p class="soc__bottomline-text">Flagging isn't a gate: 7 in 10 critical flags get merged anyway. Without something that blocks the merge, review is just advice.</p></div>
+      <div class="soc__bottomline"><span class="soc__bottomline-label">Bottom line</span><p class="soc__bottomline-text">Flagging isn't a gate: 6 in 10 critical flags get merged anyway. Without something that blocks the merge, review is just advice.</p></div>
     </div>
   </section>
 
@@ -742,42 +742,42 @@
   <header class="soc__open" id="s9"><div class="container"><div class="soc__open-grid">
     <span class="soc__open-num">09</span>
     <div class="soc__open-lead"><h2 class="soc__open-h">Economics</h2><p class="soc__open-q">What it costs to run the reviewer.</p></div>
-    <div class="soc__open-stat"><b>$1.50</b><span>per PR reviewed</span></div>
+    <div class="soc__open-stat"><b>$2.66</b><span>per PR reviewed</span></div>
   </div></div></header>
   <section class="soc__section">
     <div class="container">
       <div class="soc__chart-grid">
         <figure class="soc__chart">
           <div class="soc__chart-head"><span class="soc__chart-num">9.1</span><h3 class="soc__chart-h">Volume &amp; latency</h3></div>
-          <p class="soc__chart-take">Input-heavy &mdash; <strong>~14:1</strong>, ~2.4 min per review.</p>
+          <p class="soc__chart-take">Input-heavy: <strong>~25:1</strong>, ~3.9 min per review.</p>
           <div class="soc__chart-body">
             <div class="soc__split">
               <div class="soc__split-bar">
-                <span class="soc__split-seg soc__split-seg--in" style="--w:93.4%">14.3B input</span>
-                <span class="soc__split-seg soc__split-seg--out" style="--w:6.6%"></span>
+                <span class="soc__split-seg soc__split-seg--in" style="--w:96.1%">738.9B input</span>
+                <span class="soc__split-seg soc__split-seg--out" style="--w:3.9%"></span>
               </div>
               <div class="soc__split-legend">
-                <span><i style="background:var(--color-primary)"></i>Input 14.3B</span>
-                <span><i style="background:var(--color-secondary)"></i>Output 1.0B</span>
-                <span><b>~14:1</b> &mdash; re-reads the whole file every call</span>
+                <span><i style="background:var(--color-primary)"></i>Input 738.9B</span>
+                <span><i style="background:var(--color-secondary)"></i>Output 29.7B</span>
+                <span><b>~25:1</b>: re-reads the whole file every call</span>
               </div>
             </div>
             <div class="soc__stats soc__stats--2">
-              <div class="soc__stat"><span class="soc__stat-n">211,892</span><span class="soc__stat-l">LLM calls</span></div>
-              <div class="soc__stat"><span class="soc__stat-n">~470K</span><span class="soc__stat-l">input tokens / PR</span></div>
+              <div class="soc__stat"><span class="soc__stat-n">13,141,157</span><span class="soc__stat-l">LLM calls</span></div>
+              <div class="soc__stat"><span class="soc__stat-n">~1.07M</span><span class="soc__stat-l">input tokens / PR</span></div>
             </div>
           </div>
-          <figcaption class="soc__chart-foot">May 2026 &middot; median call 13.3s, p95 66.5s, full review ~2.4 min</figcaption>
+          <figcaption class="soc__chart-foot">2026 &middot; median call 5.8s, p95 133.4s, full review ~3.9 min</figcaption>
         </figure>
 
         <figure class="soc__chart">
           <div class="soc__chart-head"><span class="soc__chart-num">9.2</span><h3 class="soc__chart-h">Cost per PR, by model</h3></div>
-          <p class="soc__chart-take">Same workload, each model's list price &mdash; <strong>$0.10</strong> to <strong>$3.75</strong> per PR (~38&times;).</p>
+          <p class="soc__chart-take">Same workload, each model's list price: <strong>$0.74</strong> to <strong>$6.66</strong> per PR (~9&times;).</p>
           <div class="soc__chart-body"><div id="ch-cost" class="soc__apex"></div></div>
-          <figcaption class="soc__chart-foot">Same May-2026 workload (14.3B in / 1.0B out) at each model's list price, sourced Jun 2026 &middot; ~2.75&times; for a landed fix</figcaption>
+          <figcaption class="soc__chart-foot">Same 2026 workload (738.9B in / 29.7B out) at each model's list price, sourced Dec 2026 &middot; ~2.47&times; for a landed fix</figcaption>
         </figure>
       </div>
-      <div class="soc__bottomline"><span class="soc__bottomline-label">Bottom line</span><p class="soc__bottomline-text">Reviewing a PR is cheap and input-bound &mdash; but model choice swings the bill ~38&times;. The lever is which model, not whether to review.</p></div>
+      <div class="soc__bottomline"><span class="soc__bottomline-label">Bottom line</span><p class="soc__bottomline-text">Reviewing a PR is cheap and input-bound, but model choice swings the bill ~9&times;. The lever is which model, not whether to review.</p></div>
     </div>
   </section>
 
@@ -810,7 +810,7 @@
       <div class="soc__stats" style="margin:18px 0 56px;">
         <div class="soc__stat soc__stat--accent"><span class="soc__stat-n">1.3&times;</span><span class="soc__stat-l">more review findings on AI-authored code</span></div>
         <div class="soc__stat soc__stat--accent"><span class="soc__stat-n">48%</span><span class="soc__stat-l">of suggestions get fixed, up from 30%</span></div>
-        <div class="soc__stat soc__stat--accent"><span class="soc__stat-n">71.8%</span><span class="soc__stat-l">of flagged PRs merge with a flag still open</span></div>
+        <div class="soc__stat soc__stat--accent"><span class="soc__stat-n">62.5%</span><span class="soc__stat-l">of flagged PRs merge with a flag still open</span></div>
         <div class="soc__stat soc__stat--accent"><span class="soc__stat-n">36%</span><span class="soc__stat-l">of PRs now declare AI authorship</span></div>
       </div>
       <span class="soc__divider-num" style="display:block;text-align:left;">Run it on your PRs</span>
@@ -986,34 +986,33 @@
     hbar('#ch-rules', ['Bugs','Performance','Security','Custom rules'], [50.5,48.0,46.0,40.8],
       { height: 200, max: 56 });
 
-    // 5.1 — by model family (lilac = swapped-in, orange = Gemini volume leader, dim = low)
-    hbar('#ch-models', ['GLM','GPT','DeepSeek','Claude','Gemini','MiniMax','Kimi'], [60,55,54,52,41,32,30],
-      { height: 300, max: 66, colors: [C.secondary, C.secondary, C.secondary, C.secondary, C.primary, C.dim, C.dim] });
+    // 5.1 — by model family (orange = volume leader)
+    hbar('#ch-models', ['Kimi','GPT','Claude','GLM','Gemini','MiniMax','DeepSeek'], [56.1,53.2,49.9,47.2,46.0,45.8,43.8],
+      { height: 300, max: 66, colors: [C.secondary, C.secondary, C.secondary, C.secondary, C.secondary, C.secondary, C.primary] });
 
     // 6.1 / 6.2 — PR velocity over time (full platform, monthly)
     var MONTHS12 = ["Jan '26","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec '26"];
     area('#ch-prsize-time', MONTHS12,
       [116,99,123,107,125,130,102,160,188,217,196,185],
       { height: 280, max: 240, unit: '', xticks: 6, name: 'Median PR size' });
-    var MONTHS17 = ["Jan '25","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec","Jan '26","Feb","Mar","Apr","May '26"];
-    area('#ch-merge-time', MONTHS17,
-      [18.9,16.6,17.9,10,7.1,6.6,3.4,4.9,6.9,6.4,4.3,2.6,2.3,2.4,2.7,2,1.7],
-      { height: 280, max: 20, unit: 'h', xticks: 5, name: 'Median merge time' });
+    area('#ch-merge-time', MONTHS12,
+      [2.6,2.0,2.7,2.7,2.6,2.1,1.5,1.6,1.5,1.4,1.2,0.9],
+      { height: 280, max: 3, unit: 'h', xticks: 6, name: 'Median merge time' });
 
-    // 9.2 — cost per PR by model (real list prices, same May-2026 workload)
+    // 9.2 — cost per PR by model (real list prices, same 2026 workload)
     (function () {
       var el = document.querySelector('#ch-cost'); if (!el) return;
       var rows = [
-        { m: 'Gemini Flash',      v: 0.10 },
-        { m: 'GLM-4.7',           v: 0.40 },
-        { m: 'Kimi K2.7',         v: 0.65 },
-        { m: 'Gemini 2.5 Pro',    v: 1.03 },
-        { m: 'DeepSeek V4 Pro',   v: 1.04 },
-        { m: 'Gemini 3.1 Pro',    v: 1.50 },
-        { m: 'GPT-5.4',           v: 1.87 },
-        { m: 'Claude Sonnet 4.6', v: 2.14 },
-        { m: 'Claude Opus 4.8',   v: 3.56 },
-        { m: 'GPT-5.5',           v: 3.75 }
+        { m: 'GLM-4.7',           v: 0.74 },
+        { m: 'Gemini Flash',      v: 0.97 },
+        { m: 'Kimi K2.7',         v: 1.19 },
+        { m: 'DeepSeek V4 Pro',   v: 1.59 },
+        { m: 'Gemini 2.5 Pro',    v: 1.77 },
+        { m: 'Gemini 3.1 Pro',    v: 2.66 },
+        { m: 'GPT-5.4',           v: 3.33 },
+        { m: 'Claude Sonnet 4.6', v: 3.87 },
+        { m: 'Claude Opus 4.8',   v: 6.44 },
+        { m: 'GPT-5.5',           v: 6.66 }
       ];
       var opt = base('bar', 380);
       opt.series = [{ name: 'Per PR', data: rows.map(function (r) { return r.v; }) }];
@@ -1021,7 +1020,7 @@
       opt.plotOptions = { bar: { horizontal: true, borderRadius: 3, barHeight: '66%', distributed: true, dataLabels: { position: 'top' } } };
       opt.legend = { show: false };
       opt.dataLabels = { enabled: true, textAnchor: 'start', offsetX: 8, formatter: function (v) { return '$' + v.toFixed(2); }, style: { fontSize: '11px', fontWeight: 700, colors: ['#F3F3F7'], fontFamily: FONT } };
-      opt.xaxis = { categories: rows.map(function (r) { return r.m; }), min: 0, max: 4.3, tickAmount: 4, labels: { style: { colors: C.muted, fontSize: '11px', fontFamily: FONT }, formatter: function (v) { return '$' + v; } }, axisBorder: { show: false }, axisTicks: { show: false } };
+      opt.xaxis = { categories: rows.map(function (r) { return r.m; }), min: 0, max: 7.6, tickAmount: 4, labels: { style: { colors: C.muted, fontSize: '11px', fontFamily: FONT }, formatter: function (v) { return '$' + v; } }, axisBorder: { show: false }, axisTicks: { show: false } };
       opt.yaxis = { labels: { style: { colors: C.text, fontSize: '12px', fontFamily: FONT } } };
       opt.grid.xaxis = { lines: { show: true } }; opt.grid.yaxis = { lines: { show: false } };
       opt.tooltip.y = { formatter: function (v) { return '$' + v.toFixed(2) + ' per PR  ·  ~$' + (v * 2.75).toFixed(2) + ' per landed fix'; } };
